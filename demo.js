@@ -79,6 +79,21 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
     addEventListener('hashchange', fromHash);
   }
 
+  /* Descarga: «¿Listo para empezar esa tesis / novela / ensayo / artículo?» */
+  const rot = $('#dlRot');
+  if (rot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = rot.dataset.words.split('|');
+    let k = 0, timer = null;
+    const step = () => {
+      rot.classList.add('out');
+      setTimeout(() => { k = (k + 1) % words.length; rot.textContent = words[k]; rot.classList.remove('out'); }, 320);
+    };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer) timer = setInterval(step, 2200);
+      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }).observe(rot);
+  }
+
   /* Nav border on scroll */
   const nav = $('.nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
