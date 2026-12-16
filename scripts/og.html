@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Imagen para compartir (1200×630). Se genera con scripts/og.sh → assets/og.png -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: G; src: url('../assets/fonts/EBGaramond-VariableFont_wght.ttf'); font-weight: 400 800; }
+  @font-face { font-family: G; src: url('../assets/fonts/EBGaramond-Italic-VariableFont_wght.ttf'); font-weight: 400 800; font-style: italic; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #f6f4ef; color: #23201c; font-family: G, Georgia, serif; position: relative;
+         background-image: radial-gradient(circle at 85% 20%, #efe6d6 0, transparent 55%); }
+  .left { position: absolute; left: 80px; top: 72px; width: 600px; }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: 38px; }
+  .brand img { width: 56px; height: 56px; border-radius: 13px; }
+  h1 { font-weight: 400; font-size: 76px; line-height: 1.04; margin-top: 70px; letter-spacing: -.01em; }
+  h1 em { color: #7a2e2e; }
+  .fine { position: absolute; left: 80px; bottom: 64px; font: 500 22px -apple-system, 'Helvetica Neue', sans-serif; color: #6f675c; letter-spacing: .01em; }
+  .fine b { color: #7a2e2e; font-weight: 600; }
+
+  .stack { position: absolute; right: 70px; top: 96px; width: 400px; }
+  .card { background: #fffdf9; border: 1px solid #ddd6c8; border-radius: 14px; box-shadow: 0 24px 50px -24px rgb(60 45 20 / .45); }
+  .pdf { padding: 26px 30px; transform: rotate(-2.5deg); }
+  .pdf .hd { display: flex; justify-content: space-between; font: 12px Georgia, serif; letter-spacing: .12em; color: #8a8276; margin-bottom: 14px; }
+  .pdf p { font-size: 19px; line-height: 1.5; }
+  .pdf mark { background: #f6df9a; padding: 0 2px; }
+  .ficha { margin: -18px -10px 0 46px; padding: 20px 24px; transform: rotate(1.5deg); position: relative; }
+  .ficha .n { font: 600 13px -apple-system, sans-serif; color: #7a2e2e; letter-spacing: .06em; }
+  .ficha .t { font-size: 22px; margin: 6px 0 8px; }
+  .ficha .m { font: 13px -apple-system, sans-serif; color: #6f675c; }
+  .chip { position: absolute; right: -14px; top: -16px; background: #e8f1e6; color: #2f6b3a; border: 1px solid #c4dcc0; font: 600 14px -apple-system, sans-serif; padding: 5px 12px; border-radius: 8px; }
+  .note { margin: 18px 20px 0 0; padding: 16px 22px; transform: rotate(-1deg); font-size: 18px; }
+  .note code { font: 15px ui-monospace, Menlo, monospace; background: #f6df9a; padding: 2px 6px; border-radius: 4px; }
+  .note sup { color: #7a2e2e; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand"><img src="../assets/icon.png" alt="">Organon</div>
+    <h1>Lector, fichero<br>y escritura.<br><em>Un solo flujo.</em></h1>
+  </div>
+  <p class="fine"><b>Gratis y de código abierto</b> · macOS y Windows</p>
+
+  <div class="stack">
+    <div class="card pdf">
+      <div class="hd"><span>FULANA DE TAL</span><span>68</span></div>
+      <p>Lo que hace que este individuo sea este <mark>no puede ser una mera negación: tiene que ser algo positivo.</mark></p>
+    </div>
+    <div class="card ficha">
+      <span class="chip">Se cita: p. 68 ✓</span>
+      <div class="n">FICHA 51</div>
+      <div class="t">La individuación exige un principio positivo</div>
+      <div class="m">De Tal 2017 · individuación, Escoto</div>
+    </div>
+    <div class="card note"><code>{f. 51}</code>  →  «…tiene que ser algo positivo».<sup>1</sup></div>
+  </div>
+</body>
+</html>
