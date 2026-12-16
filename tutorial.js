@@ -133,7 +133,7 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
       for (const v of c.qa('.t2-v')) { v.textContent = v.dataset.v; v.classList.add('fill'); await c.sleep(160); }
       await c.sleep(500);
       await c.move('.t2-attach', 700); await c.click('.t2-attach');
-      const n = c.q('.t2-pdfname'); n.textContent = 'andrade-2017.pdf · 30 hojas'; n.classList.add('has');
+      const n = c.q('.t2-pdfname'); n.textContent = 'detal-2017.pdf · 30 hojas'; n.classList.add('has');
       await c.sleep(900);
       c.on('.t2-modal', false); c.on('.t2-pag'); c.hide();
       await c.sleep(2000);
@@ -176,11 +176,11 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
 
   /* 4 · Fichero */
   const ROWS = [
-    [47, 'La contracción de la naturaleza', 'Noone 2003', 110],
-    [48, 'Unidad menor que la numérica', 'Noone 2003', 114],
-    [49, 'Naturaleza común y singularidad', 'Andrade 2017', 64],
-    [50, 'Contra la individuación por la cantidad', 'Andrade 2017', 66],
-    [51, 'La individuación exige un principio positivo', 'Andrade 2017', 68],
+    [47, 'La contracción de la naturaleza', 'Mengano 2003', 110],
+    [48, 'Unidad menor que la numérica', 'Mengano 2003', 114],
+    [49, 'Naturaleza común y singularidad', 'De Tal 2017', 64],
+    [50, 'Contra la individuación por la cantidad', 'De Tal 2017', 66],
+    [51, 'La individuación exige un principio positivo', 'De Tal 2017', 68],
   ];
   const norm = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   function rows(c, list, term = '') {
@@ -267,7 +267,7 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
       c.on('.t6-back'); await c.sleep(450);
       await c.type('.t6-q', '49', 160);
       c.q('.t6-list').innerHTML =
-        palRow('Ficha', 'ficha', '<span class="pal-num">f. <mark>49</mark></span>Naturaleza común y singularidad', '«La naturaleza, de suyo, no es ni universal ni singular…»', 'Andrade 2017', true) +
+        palRow('Ficha', 'ficha', '<span class="pal-num">f. <mark>49</mark></span>Naturaleza común y singularidad', '«La naturaleza, de suyo, no es ni universal ni singular…»', 'De Tal 2017', true) +
         palRow('Texto', 'texto', 'cap-3.md', '…ni universal ni singular. {f. <mark>49</mark>} Pero entonces…', '1 coincidencia');
       c.q('.t6-total').textContent = '2 resultados';
       c.q('.t6-hint').innerHTML = `<kbd>↵</kbd> Abrir en el Fichero · <kbd>${MOD}</kbd><kbd>↵</kbd> en su pasaje del PDF`;

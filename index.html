@@ -7,7 +7,7 @@
   <meta name="description" content="Lector de PDF, fichero y editor para escribir una tesis. Marca un pasaje y obtén una ficha con la cita, la fuente y la página impresa correcta; luego escribe citando tus fichas.">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/EBGaramond-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 
@@ -71,7 +71,7 @@
               <div class="scene on" data-scene="lector">
                 <div class="reader-bar">
                   <span class="rb-back">← Biblioteca</span>
-                  <span class="rb-title"><b>Andrade 2017</b><small>La forma y el individuo</small></span>
+                  <span class="rb-title"><b>De Tal 2017</b><small>La forma y el individuo</small></span>
                   <span class="rb-spacer"></span>
                   <span class="rb-sheet">Hoja <span class="rb-box">8</span> de 30</span>
                   <span class="rb-page">Se cita: p. 68 <span class="ok">✓</span></span>
@@ -79,7 +79,7 @@
                 <div class="reader">
                   <div class="pdf-area">
                     <div class="pdf-page">
-                      <div class="pdf-head"><span>68</span><span>LUCÍA ANDRADE</span></div>
+                      <div class="pdf-head"><span>68</span><span>FULANA DE TAL</span></div>
                       <p>La pregunta por el principio de individuación no es, para Escoto, una cuestión
                         lateral. De su respuesta depende cómo se entienda la relación entre la naturaleza
                         común y el singular que la porta.</p>
@@ -99,12 +99,12 @@
                       <div class="mini-card">
                         <div class="mc-t"><span>49</span> Naturaleza común y singularidad</div>
                         <div class="mc-q">La naturaleza, de suyo, no es ni universal ni singular…</div>
-                        <div class="mc-r">Andrade, «La forma y el individuo», 64.</div>
+                        <div class="mc-r">De Tal, «La forma y el individuo», 64.</div>
                       </div>
                       <div class="mini-card">
                         <div class="mc-t"><span>50</span> Contra la individuación por la cantidad</div>
                         <div class="mc-q">Si la cantidad individuara, dos accidentes…</div>
-                        <div class="mc-r">Andrade, «La forma y el individuo», 66–67.</div>
+                        <div class="mc-r">De Tal, «La forma y el individuo», 66–67.</div>
                       </div>
                     </div>
                     <div class="form" id="form">
@@ -112,7 +112,7 @@
                       <label>Cita</label>
                       <div class="form-quote">Lo que hace que este individuo sea este, y no otro, no puede ser
                         una mera negación: tiene que ser algo positivo, intrínseco a la cosa misma.</div>
-                      <div class="form-ref">Andrade, «La forma y el individuo», <b>68</b>.</div>
+                      <div class="form-ref">De Tal, «La forma y el individuo», <b>68</b>.</div>
                       <label>Nota permanente</label>
                       <div class="field" id="noteField"><span id="noteText"></span><i class="caret"></i></div>
                       <label>Tags</label>
@@ -132,11 +132,11 @@
                 <table class="fichero">
                   <thead><tr><th>#</th><th>Nota permanente</th><th>Fuente</th><th>Pág.</th><th>Tags</th></tr></thead>
                   <tbody>
-                    <tr><td>47</td><td>La contracción de la naturaleza</td><td>Noone 2003</td><td>110</td><td><span class="tag">Escoto</span></td></tr>
-                    <tr><td>48</td><td>Unidad menor que la numérica</td><td>Noone 2003</td><td>114–15</td><td><span class="tag">unidad</span></td></tr>
-                    <tr><td>49</td><td>Naturaleza común y singularidad</td><td>Andrade 2017</td><td>64</td><td><span class="tag">individuación</span></td></tr>
-                    <tr><td>50</td><td>Contra la individuación por la cantidad</td><td>Andrade 2017</td><td>66–67</td><td><span class="tag">cantidad</span></td></tr>
-                    <tr class="new-row" id="newRow"><td>51</td><td>La individuación exige un principio positivo</td><td>Andrade 2017</td><td>68</td><td><span class="tag">individuación</span> <span class="tag">Escoto</span></td></tr>
+                    <tr><td>47</td><td>La contracción de la naturaleza</td><td>Mengano 2003</td><td>110</td><td><span class="tag">Escoto</span></td></tr>
+                    <tr><td>48</td><td>Unidad menor que la numérica</td><td>Mengano 2003</td><td>114–15</td><td><span class="tag">unidad</span></td></tr>
+                    <tr><td>49</td><td>Naturaleza común y singularidad</td><td>De Tal 2017</td><td>64</td><td><span class="tag">individuación</span></td></tr>
+                    <tr><td>50</td><td>Contra la individuación por la cantidad</td><td>De Tal 2017</td><td>66–67</td><td><span class="tag">cantidad</span></td></tr>
+                    <tr class="new-row" id="newRow"><td>51</td><td>La individuación exige un principio positivo</td><td>De Tal 2017</td><td>68</td><td><span class="tag">individuación</span> <span class="tag">Escoto</span></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -156,12 +156,12 @@
                         <span class="pv" data-r="1">Escoto rechaza las soluciones que individúan por algo negativo. </span><span class="pv quote" data-r="2">«Lo que hace que este individuo sea este, y no otro, no puede ser una mera negación: tiene que ser algo positivo, intrínseco a la cosa misma».<sup>1</sup></span><span class="pv" data-r="3"> De ahí que la <i>haecceitas</i> no pueda entenderse como una privación.</span><sup class="pv" data-r="4">2</sup>
                       </p>
                       <div class="notes">
-                        <div class="pv" data-r="2"><span>1</span><span>Lucía Andrade, «La forma y el individuo», <i>Revista de Filosofía Medieval</i> 12 (2017): 68.</span></div>
-                        <div class="pv" data-r="4"><span>2</span><span>Cf. Andrade, «La forma y el individuo», 64.</span></div>
+                        <div class="pv" data-r="2"><span>1</span><span>Fulana de Tal, «La forma y el individuo», <i>Revista Imaginaria de Filosofía</i> 12 (2017): 68.</span></div>
+                        <div class="pv" data-r="4"><span>2</span><span>Cf. De Tal, «La forma y el individuo», 64.</span></div>
                       </div>
                       <div class="biblio pv" data-r="2">
                         <div class="bib-h">Bibliografía</div>
-                        <div>Andrade, Lucía. «La forma y el individuo». <i>Revista de Filosofía Medieval</i> 12 (2017): 61–90.</div>
+                        <div>De Tal, Fulana. «La forma y el individuo». <i>Revista Imaginaria de Filosofía</i> 12 (2017): 61–90.</div>
                       </div>
                     </div>
                   </div>
@@ -194,7 +194,7 @@
           <article class="tool-card" data-t="0">
             <div class="mini mini-pdf" aria-hidden="true">
               <div class="mp-page">
-                <div class="mp-head"><span>68</span><span>LUCÍA ANDRADE</span></div>
+                <div class="mp-head"><span>68</span><span>FULANA DE TAL</span></div>
                 <i class="ln"></i><i class="ln"></i><i class="ln s"></i>
                 <div class="mp-hl lit-target"><i class="ln y"></i><i class="ln y s2"></i><span class="mp-tag">f. 51</span></div>
                 <i class="ln"></i><i class="ln"></i><i class="ln s3"></i>
@@ -222,7 +222,7 @@
           <article class="tool-card" data-t="2">
             <div class="mini mini-text" aria-hidden="true">
               <p>Escoto rechaza las soluciones que individúan por algo negativo. <span class="lit-target mx-q">«No puede ser una mera negación: tiene que ser algo positivo».<sup>1</sup></span> De ahí que la <i>haecceitas</i>…</p>
-              <div class="mx-note"><span class="lit-target"><b>1</b> Andrade, «La forma y el individuo», 68.</span></div>
+              <div class="mx-note"><span class="lit-target"><b>1</b> De Tal, «La forma y el individuo», 68.</span></div>
             </div>
             <div class="tool-text">
               <h3><span class="tn">3</span>Escritura</h3>
@@ -301,14 +301,14 @@ La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <spa
               <div class="scene" data-bscene="lector">
                 <div class="reader-bar">
                   <span class="rb-back">← Escritura</span>
-                  <span class="rb-title"><b>Andrade 2017</b><small>La forma y el individuo</small></span>
+                  <span class="rb-title"><b>De Tal 2017</b><small>La forma y el individuo</small></span>
                   <span class="rb-spacer"></span>
                   <span class="rb-sheet">Hoja <span class="rb-box">8</span> de 30</span>
                   <span class="rb-page">Ficha 51 · p. 68</span>
                 </div>
                 <div class="pdf-area bus-pdf">
                   <div class="pdf-page">
-                    <div class="pdf-head"><span>68</span><span>LUCÍA ANDRADE</span></div>
+                    <div class="pdf-head"><span>68</span><span>FULANA DE TAL</span></div>
                     <p>La pregunta por el principio de individuación no es, para Escoto, una cuestión
                       lateral. De su respuesta depende cómo se entienda la relación entre la naturaleza
                       común y el singular que la porta.</p>
@@ -391,22 +391,22 @@ La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <spa
       <span class="k">"pageLabel"</span>: <span class="s">"68"</span>,
       <span class="k">"tags"</span>: [<span class="s">"individuación"</span>, <span class="s">"Escoto"</span>],
       <span class="k">"notas"</span>: <span class="s">""</span>,
-      <span class="k">"sourceId"</span>: <span class="s">"andrade-2017"</span>,
+      <span class="k">"sourceId"</span>: <span class="s">"detal-2017"</span>,
       <span class="k">"createdAt"</span>: <span class="s">"2026-12-15T18:42:07Z"</span>
     }
   ]
 }</pre>
           <pre class="code" data-f="1" aria-label="Contenido de fuentes.json">[
   {
-    <span class="k">"id"</span>: <span class="s">"andrade-2017"</span>,
+    <span class="k">"id"</span>: <span class="s">"detal-2017"</span>,
     <span class="k">"type"</span>: <span class="s">"article-journal"</span>,
-    <span class="k">"author"</span>: [{ <span class="k">"family"</span>: <span class="s">"Andrade"</span>, <span class="k">"given"</span>: <span class="s">"Lucía"</span> }],
+    <span class="k">"author"</span>: [{ <span class="k">"family"</span>: <span class="s">"De Tal"</span>, <span class="k">"given"</span>: <span class="s">"Fulana"</span> }],
     <span class="k">"title"</span>: <span class="s">"La forma y el individuo"</span>,
-    <span class="k">"container-title"</span>: <span class="s">"Revista de Filosofía Medieval"</span>,
+    <span class="k">"container-title"</span>: <span class="s">"Revista Imaginaria de Filosofía"</span>,
     <span class="k">"volume"</span>: <span class="s">"12"</span>,
     <span class="k">"issued"</span>: { <span class="k">"date-parts"</span>: [[<span class="n">2017</span>]] },
     <span class="k">"page"</span>: <span class="s">"61-90"</span>,
-    <span class="k">"pdf"</span>: <span class="s">"pdfs/andrade-2017.pdf"</span>,
+    <span class="k">"pdf"</span>: <span class="s">"pdfs/detal-2017.pdf"</span>,
     <span class="k">"pagination"</span>: { <span class="k">"sheet"</span>: <span class="n">8</span>, <span class="k">"label"</span>: <span class="s">"68"</span> }
   }
 ]</pre>
@@ -438,11 +438,11 @@ entenderse como una privación. <span class="rc">[cf. f. 49]</span>
 <span class="m">- </span>Unidad menor que la numérica <span class="rc">[f. 48]</span>
 <span class="m">- </span>¿Contracción o composición? <span class="rc">[f. 47]</span></pre>
           <pre class="code" data-f="4" aria-label="Contenido de fichero.csv"><span class="ch">ID,Nota permanente,Cita,Fuente,Página,Tags</span>
-<span class="n">47</span>,La contracción de la naturaleza,<span class="s">"La naturaleza queda…"</span>,Noone 2003,<span class="n">110</span>,Escoto
-<span class="n">48</span>,Unidad menor que la numérica,<span class="s">"Hay una unidad…"</span>,Noone 2003,<span class="n">114-15</span>,unidad
-<span class="n">49</span>,Naturaleza común y singularidad,<span class="s">"La naturaleza, de suyo…"</span>,Andrade 2017,<span class="n">64</span>,individuación
-<span class="n">50</span>,Contra la individuación por la cantidad,<span class="s">"Si la cantidad…"</span>,Andrade 2017,<span class="n">66-67</span>,cantidad
-<span class="n">51</span>,La individuación exige un principio positivo,<span class="s">"Lo que hace que este individuo sea este, y no otro…"</span>,Andrade 2017,<span class="n">68</span>,<span class="s">"individuación, Escoto"</span></pre>
+<span class="n">47</span>,La contracción de la naturaleza,<span class="s">"La naturaleza queda…"</span>,Mengano 2003,<span class="n">110</span>,Escoto
+<span class="n">48</span>,Unidad menor que la numérica,<span class="s">"Hay una unidad…"</span>,Mengano 2003,<span class="n">114-15</span>,unidad
+<span class="n">49</span>,Naturaleza común y singularidad,<span class="s">"La naturaleza, de suyo…"</span>,De Tal 2017,<span class="n">64</span>,individuación
+<span class="n">50</span>,Contra la individuación por la cantidad,<span class="s">"Si la cantidad…"</span>,De Tal 2017,<span class="n">66-67</span>,cantidad
+<span class="n">51</span>,La individuación exige un principio positivo,<span class="s">"Lo que hace que este individuo sea este, y no otro…"</span>,De Tal 2017,<span class="n">68</span>,<span class="s">"individuación, Escoto"</span></pre>
             </div>
           </div>
         </div>
@@ -493,6 +493,6 @@ entenderse como una privación. <span class="rc">[cf. f. 49]</span>
     </div>
   </footer>
 
-  <script src="demo.js?v=16"></script>
+  <script src="demo.js?v=17"></script>
 </body>
 </html>

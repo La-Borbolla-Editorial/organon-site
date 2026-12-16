@@ -281,14 +281,14 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
 
   const R = {
     one: [
-      row('Ficha', 'ficha', `<span class="pal-num">f. 51</span>La ${m('individuación')} exige un principio positivo`, '«Lo que hace que este individuo sea este, y no otro, no puede ser una mera negación…»', 'Andrade 2017', true),
-      row('Ficha', 'ficha', `<span class="pal-num">f. 49</span>Naturaleza común y singularidad`, `«…el principio de ${m('individuación')} no puede venir de la naturaleza…»`, 'Andrade 2017'),
-      row('Ficha', 'ficha', `<span class="pal-num">f. 50</span>Contra la ${m('individuación')} por la cantidad`, '«Si la cantidad individuara, dos accidentes…»', 'Andrade 2017'),
+      row('Ficha', 'ficha', `<span class="pal-num">f. 51</span>La ${m('individuación')} exige un principio positivo`, '«Lo que hace que este individuo sea este, y no otro, no puede ser una mera negación…»', 'De Tal 2017', true),
+      row('Ficha', 'ficha', `<span class="pal-num">f. 49</span>Naturaleza común y singularidad`, `«…el principio de ${m('individuación')} no puede venir de la naturaleza…»`, 'De Tal 2017'),
+      row('Ficha', 'ficha', `<span class="pal-num">f. 50</span>Contra la ${m('individuación')} por la cantidad`, '«Si la cantidad individuara, dos accidentes…»', 'De Tal 2017'),
       row('Texto', 'texto', 'cap-2.md', `…De ahí que la haecceitas no sea una privación: la ${m('individuación')} exige…`, '3 coincidencias'),
       row('Texto', 'texto', 'cap-3.md', `…qué la contrae aquí: el problema de la ${m('individuación')}…`, '1 coincidencia'),
     ],
     two: [
-      row('Ficha', 'ficha', `<span class="pal-num">f. 51</span>La ${m('individuación')} exige un principio ${m('positivo')}`, '«…no puede ser una mera negación: tiene que ser algo <mark>positivo</mark>, intrínseco a la cosa misma.»', 'Andrade 2017', true),
+      row('Ficha', 'ficha', `<span class="pal-num">f. 51</span>La ${m('individuación')} exige un principio ${m('positivo')}`, '«…no puede ser una mera negación: tiene que ser algo <mark>positivo</mark>, intrínseco a la cosa misma.»', 'De Tal 2017', true),
       row('Texto', 'texto', `cap-2.md`, `## 2. El principio ${m('positivo')} … la ${m('individuación')} exige…`, '2 coincidencias'),
     ],
     nue: [
