@@ -13,3 +13,15 @@ python3 -m http.server 4173
 Al publicar una versión nueva de Organon, cambia el número de versión y los tres enlaces de descarga en `index.html` (busca `v0.9.0`).
 
 Las fuentes EB Garamond (`assets/fonts/`) se distribuyen bajo la SIL Open Font License.
+
+## Archivo de secciones
+
+`archivo.html` (no enlazada, `noindex`) reúne todas las secciones, las que están en uso y las que se quitaron. Se genera con:
+
+```bash
+python3 scripts/archivo.py
+```
+
+Las secciones en uso se copian de `index.html`. Antes de quitar una sección de `index.html`, añádela como «Retirada» en `scripts/archivo.py`.
+
+La sección «Y además» tiene pestañas: cada `<article class="feat-panel">` es una. `data-tab` le da nombre y `data-soon` le pone la etiqueta «Próximamente».

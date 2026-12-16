@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archivo de secciones · Organon</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Lector de PDF, fichero y editor para escribir una tesis. Marca un pasaje y obtén una ficha con la cita, la fuente y la página impresa correcta; luego escribe citando tus fichas.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/EBGaramond-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="archivo.css?v=1">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="28" height="28"><span>Organon</span></a>
+      <nav class="nav-links"><a href="./">Página</a><a href="tutorial.html">Tutorial</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="arch-intro">
+      <div class="wrap">
+        <p class="eyebrow">Solo para nosotros · no enlazada</p>
+        <h1>Archivo de <em>secciones.</em></h1>
+        <p class="body">Todas las secciones de la página, las que están en uso y las que quitamos, para poder recuperarlas. Las de en uso son copia de index.html: si cambias una allá, vuelve a generar esta página.</p>
+        <ul class="arch-index">
+          <li><a href="#a-hero"><span class="st on">En uso</span>Inicio con la demo del flujo</a></li>
+          <li><a href="#a-funciones"><span class="st on">En uso</span>Organon une los tres</a></li>
+          <li><a href="#a-buscador"><span class="st on">En uso</span>Buscador (⌘O)</a></li>
+          <li><a href="#a-mas"><span class="st on">En uso</span>Y además: funciones en pestañas</a></li>
+          <li><a href="#a-descargar"><span class="st on">En uso</span>Descargar, en granate</a></li>
+          <li><a href="#a-r-pagina"><span class="st off">Retirada</span>La página correcta</a></li>
+          <li><a href="#a-r-grid"><span class="st off">Retirada</span>Rejilla de seis funciones</a></li>
+          <li><a href="#a-r-citar"><span class="st off">Retirada</span>Citar es escribir un número, como sección</a></li>
+          <li><a href="#a-r-arbol"><span class="st off">Retirada</span>Tus datos: árbol de archivos</a></li>
+          <li><a href="#a-r-datos"><span class="st off">Retirada</span>Tus datos: carpeta con vista previa, como sección</a></li>
+          <li><a href="#a-r-descarga"><span class="st off">Retirada</span>Descarga clara con notas de instalación</a></li>
+          <li><a href="#a-r-textos"><span class="st off">Retirada</span>Textos retirados</a></li>
+        </ul>
+      </div>
+    </section>
+    <div class="arch-label" id="a-hero"><div class="wrap"><span class="st on">En uso</span><b>Inicio con la demo del flujo</b><small>index.html</small></div></div>
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero">
+      <div class="wrap hero-copy">
+        <p class="eyebrow">Para escribir una tesis</p>
+        <h1>Lector, fichero y escritura.<br><em>Un solo flujo.</em></h1>
+        <p class="lede">
+          Organon reúne en una sola app lo que antes pedía tres: el lector donde marcas tus PDF,
+          el fichero donde ordenas tus fichas y el editor donde escribes. Marcas un pasaje y ya es
+          una ficha; escribes su número y ya es una nota al pie.
+        </p>
+        <div class="cta-row">
+          <a class="btn" id="heroDownload" href="#descargar">
+            <svg class="os-mac" aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path fill="currentColor" d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5c.9 0 1.5-.9 2-1.7.7-1 .9-1.9.9-1.9s-1.8-.7-1.8-3.1zM9.6 3.6c.5-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2.1.8.1 1.5-.4 2-1z"/></svg>
+            <svg class="os-win" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M0 2.2 6.5 1.3v6.3H0zM7.3 1.2 16 0v7.6H7.3zM0 8.4h6.5v6.3L0 13.8zM7.3 8.4H16V16l-8.7-1.2z"/></svg>
+            <span id="heroDownloadLabel">Descargar</span>
+          </a>
+          <a class="btn btn-ghost" href="tutorial.html">Tutorial de cinco minutos</a>
+        </div>
+        <p class="fine">Gratis y de código abierto · Versión 0.9 · <a href="#descargar">macOS y Windows</a></p>
+      </div>
+
+      <!-- ───────────── Demo ───────────── -->
+      <div class="wrap demo-wrap" id="flujo">
+        <div class="demo" id="demo" aria-label="Demostración animada del flujo de trabajo en Organon">
+          <div class="demo-scaler" id="demoScaler">
+            <div class="win" id="win" aria-hidden="true">
+              <div class="win-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="win-project">Tesis doctoral <span class="chev">▾</span></span>
+                <span class="win-tabs">
+                  <span data-tab="lector" class="on">Biblioteca</span>
+                  <span data-tab="fichero">Fichero</span>
+                  <span data-tab="escritura">Escritura</span>
+                </span>
+                <span class="win-spacer"></span>
+              </div>
+
+              <!-- Escena 1 y 2: Lector -->
+              <div class="scene on" data-scene="lector">
+                <div class="reader-bar">
+                  <span class="rb-back">← Biblioteca</span>
+                  <span class="rb-title"><b>De Tal 2017</b><small>La forma y el individuo</small></span>
+                  <span class="rb-spacer"></span>
+                  <span class="rb-sheet">Hoja <span class="rb-box">8</span> de 30</span>
+                  <span class="rb-page">Se cita: p. 68 <span class="ok">✓</span></span>
+                </div>
+                <div class="reader">
+                  <div class="pdf-area">
+                    <div class="pdf-page">
+                      <div class="pdf-head"><span>68</span><span>FULANA DE TAL</span></div>
+                      <p>La pregunta por el principio de individuación no es, para Escoto, una cuestión
+                        lateral. De su respuesta depende cómo se entienda la relación entre la naturaleza
+                        común y el singular que la porta.</p>
+                      <p id="passage">Lo que hace que este individuo sea este, y no otro, no puede ser una mera
+                        negación: tiene que ser algo positivo, intrínseco a la cosa misma.</p>
+                      <p>Así se descartan, una tras otra, las soluciones que apelaban a la cantidad, a la
+                        materia o a la existencia actual. Ninguna de ellas, sostiene Escoto, alcanza a
+                        explicar por qué la naturaleza queda contraída precisamente aquí.</p>
+                      <p class="faded">El argumento tiene dos tiempos. En el primero se muestra que la
+                        singularidad no puede venir de fuera de la cosa; en el segundo, que tampoco…</p>
+                      <button class="fichar" id="ficharBtn" tabindex="-1">+ Ficha · p. 68</button>
+                    </div>
+                  </div>
+                  <div class="side">
+                    <div class="side-list" id="sideList">
+                      <div class="side-h">Fichas de esta fuente <span>2</span></div>
+                      <div class="mini-card">
+                        <div class="mc-t"><span>49</span> Naturaleza común y singularidad</div>
+                        <div class="mc-q">La naturaleza, de suyo, no es ni universal ni singular…</div>
+                        <div class="mc-r">De Tal, «La forma y el individuo», 64.</div>
+                      </div>
+                      <div class="mini-card">
+                        <div class="mc-t"><span>50</span> Contra la individuación por la cantidad</div>
+                        <div class="mc-q">Si la cantidad individuara, dos accidentes…</div>
+                        <div class="mc-r">De Tal, «La forma y el individuo», 66–67.</div>
+                      </div>
+                    </div>
+                    <div class="form" id="form">
+                      <div class="form-h">Nueva ficha <span class="form-num">51</span></div>
+                      <label>Cita</label>
+                      <div class="form-quote">Lo que hace que este individuo sea este, y no otro, no puede ser
+                        una mera negación: tiene que ser algo positivo, intrínseco a la cosa misma.</div>
+                      <div class="form-ref">De Tal, «La forma y el individuo», <b>68</b>.</div>
+                      <label>Nota permanente</label>
+                      <div class="field" id="noteField"><span id="noteText"></span><i class="caret"></i></div>
+                      <label>Tags</label>
+                      <div class="tags" id="tags"><span class="tag">individuación</span><span class="tag">Escoto</span></div>
+                      <div class="form-actions"><span class="kbd"><span class="mod">⌘</span>↩</span><span class="btn-app" id="saveBtn">Guardar ficha</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Escena 2b: Fichero -->
+              <div class="scene" data-scene="fichero">
+                <div class="fichero-bar">
+                  <span class="fb-name">Fichero <b>Principal</b> · marcador «f.»</span>
+                  <span class="fb-search">⌕ Buscar en 51 fichas</span>
+                </div>
+                <table class="fichero">
+                  <thead><tr><th>#</th><th>Nota permanente</th><th>Fuente</th><th>Pág.</th><th>Tags</th></tr></thead>
+                  <tbody>
+                    <tr><td>47</td><td>La contracción de la naturaleza</td><td>Mengano 2003</td><td>110</td><td><span class="tag">Escoto</span></td></tr>
+                    <tr><td>48</td><td>Unidad menor que la numérica</td><td>Mengano 2003</td><td>114–15</td><td><span class="tag">unidad</span></td></tr>
+                    <tr><td>49</td><td>Naturaleza común y singularidad</td><td>De Tal 2017</td><td>64</td><td><span class="tag">individuación</span></td></tr>
+                    <tr><td>50</td><td>Contra la individuación por la cantidad</td><td>De Tal 2017</td><td>66–67</td><td><span class="tag">cantidad</span></td></tr>
+                    <tr class="new-row" id="newRow"><td>51</td><td>La individuación exige un principio positivo</td><td>De Tal 2017</td><td>68</td><td><span class="tag">individuación</span> <span class="tag">Escoto</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Escena 3: Escritura -->
+              <div class="scene" data-scene="escritura">
+                <div class="write">
+                  <div class="editor">
+                    <div class="ed-bar"><span class="seg"><span class="on">Markdown</span><span>Texto</span></span><span class="ed-file">cap-2.md</span></div>
+                    <div class="ed-body" id="edBody"></div>
+                  </div>
+                  <div class="preview">
+                    <div class="ed-bar"><span class="seg"><span class="on">Vista final</span><span>Fichas</span></span></div>
+                    <div class="pv-body" id="pvBody">
+                      <h3 class="pv" data-r="0">2. El principio positivo</h3>
+                      <p>
+                        <span class="pv" data-r="1">Escoto rechaza las soluciones que individúan por algo negativo. </span><span class="pv quote" data-r="2">«Lo que hace que este individuo sea este, y no otro, no puede ser una mera negación: tiene que ser algo positivo, intrínseco a la cosa misma».<sup>1</sup></span><span class="pv" data-r="3"> De ahí que la <i>haecceitas</i> no pueda entenderse como una privación.</span><sup class="pv" data-r="4">2</sup>
+                      </p>
+                      <div class="notes">
+                        <div class="pv" data-r="2"><span>1</span><span>Fulana de Tal, «La forma y el individuo», <i>Revista Imaginaria de Filosofía</i> 12 (2017): 68.</span></div>
+                        <div class="pv" data-r="4"><span>2</span><span>Cf. De Tal, «La forma y el individuo», 64.</span></div>
+                      </div>
+                      <div class="biblio pv" data-r="2">
+                        <div class="bib-h">Bibliografía</div>
+                        <div>De Tal, Fulana. «La forma y el individuo». <i>Revista Imaginaria de Filosofía</i> 12 (2017): 61–90.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <svg class="pointer" id="pointer" width="22" height="22" viewBox="0 0 22 22"><path d="M4 2.5v15l4-3.6 2.6 6 2.6-1.1-2.6-6h5.4z" fill="#23201c" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <ol class="steps" id="steps">
+          <li><button data-step="0"><span class="n">1</span><span class="st"><em>Lector</em><b>Marca el pasaje</b><small>Selecciona y pulsa «+ Ficha», con la página impresa ya puesta.</small></span><span class="bar"><i></i></span></button></li>
+          <li><button data-step="1"><span class="n">2</span><span class="st"><em>Fichero</em><b>Guárdalo como ficha</b><small>Cita, fuente y página, con tu nota y tus tags.</small></span><span class="bar"><i></i></span></button></li>
+          <li><button data-step="2"><span class="n">3</span><span class="st"><em>Escritura</em><b>Cítala al escribir</b><small>Escribe <code>{f. 51}</code> y la nota al pie aparece.</small></span><span class="bar"><i></i></span></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="arch-label" id="a-funciones"><div class="wrap"><span class="st on">En uso</span><b>Organon une los tres</b><small>index.html</small></div></div>
+    <!-- ───────────── Funciones ───────────── -->
+    <section class="section" id="funciones">
+      <div class="wrap">
+        <p class="eyebrow">Tres herramientas, una sola</p>
+        <h2 class="center-h"><em>Organon</em> une los tres.</h2>
+        <p class="body center">
+          La misma ficha es el pasaje marcado en el PDF, una fila de tu fichero y una nota al pie
+          de tu texto. La corriges una vez y queda corregida en todas partes.
+        </p>
+        <div class="tools" id="tools">
+          <article class="tool-card" data-t="0">
+            <div class="mini mini-pdf" aria-hidden="true">
+              <div class="mp-page">
+                <div class="mp-head"><span>68</span><span>FULANA DE TAL</span></div>
+                <i class="ln"></i><i class="ln"></i><i class="ln s"></i>
+                <div class="mp-hl lit-target"><i class="ln y"></i><i class="ln y s2"></i><span class="mp-tag">f. 51</span></div>
+                <i class="ln"></i><i class="ln"></i><i class="ln s3"></i>
+              </div>
+              <span class="mp-chip">Se cita: p. 68 ✓</span>
+            </div>
+            <div class="tool-text">
+              <h3><span class="tn">1</span>Lector</h3>
+              <p>Marcas el pasaje y la ficha nace con la cita, la fuente y la página impresa correcta. Un clic en ella te devuelve al pasaje exacto.</p>
+            </div>
+          </article>
+          <article class="tool-card" data-t="1">
+            <div class="mini mini-table" aria-hidden="true">
+              <div class="mt-row mt-h"><span>#</span><span>Nota permanente</span><span>Pág.</span></div>
+              <div class="mt-row"><span>48</span><span>Unidad menor que la numérica</span><span>114</span></div>
+              <div class="mt-row"><span>49</span><span>Naturaleza común y singularidad</span><span>64</span></div>
+              <div class="mt-row"><span>50</span><span>Contra la individuación por la cantidad</span><span>66</span></div>
+              <div class="mt-row lit-target"><span>51</span><span>La individuación exige un principio positivo</span><span>68</span></div>
+            </div>
+            <div class="tool-text">
+              <h3><span class="tn">2</span>Fichero</h3>
+              <p>Todas tus fichas en una tabla, como una hoja de cálculo: busca, ordena, filtra y añade columnas propias. CSV de ida y vuelta.</p>
+            </div>
+          </article>
+          <article class="tool-card" data-t="2">
+            <div class="mini mini-text" aria-hidden="true">
+              <p>Escoto rechaza las soluciones que individúan por algo negativo. <span class="lit-target mx-q">«No puede ser una mera negación: tiene que ser algo positivo».<sup>1</sup></span> De ahí que la <i>haecceitas</i>…</p>
+              <div class="mx-note"><span class="lit-target"><b>1</b> De Tal, «La forma y el individuo», 68.</span></div>
+            </div>
+            <div class="tool-text">
+              <h3><span class="tn">3</span>Escritura</h3>
+              <p>Escribes en Markdown citando fichas por su número. Organon numera las notas al pie y compone la bibliografía.</p>
+            </div>
+          </article>
+        </div>
+        <p class="tools-cap">La ficha 51, en sus tres lugares. Pasa el cursor por cualquiera.</p>
+
+        <div class="extras">
+          <div class="extra">
+            <h4>Biblioteca</h4>
+            <p>Fuentes por DOI o ISBN, a mano o en BibTeX, BibLaTeX o CSL JSON, cada una con su PDF.</p>
+          </div>
+          <div class="extra">
+            <h4>Citas con formato</h4>
+            <p>Chicago, APA y MLA, en español o en inglés; obras canónicas con su referencia; cualquier estilo CSL.</p>
+          </div>
+          <div class="extra">
+            <h4>Exportación</h4>
+            <p>Word con notas al pie de verdad, PDF y Markdown, y un «PDF con fichas» para trabajar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="arch-label" id="a-buscador"><div class="wrap"><span class="st on">En uso</span><b>Buscador (⌘O)</b><small>index.html</small></div></div>
+    <!-- ───────────── Buscador ───────────── -->
+    <section class="section buscador" id="buscador">
+      <div class="wrap">
+        <div class="bus-head">
+          <p class="eyebrow">Buscador <span class="soon">Nuevo en la 0.9</span></p>
+          <h2>Todo el proyecto, a un <span class="keycap mod">⌘</span><span class="keycap">O</span> de distancia.</h2>
+          <p class="body">
+            Desde cualquier sección, una sola barra busca en tus fichas, tus textos y tus fuentes, y
+            ofrece las acciones de siempre. De ahí, un salto: a la ficha en el Fichero, al texto en la
+            coincidencia o al pasaje exacto del PDF.
+          </p>
+          <ul class="bus-points">
+            <li><b>Sin acentos ni mayúsculas.</b> Las palabras, en cualquier orden.</li>
+            <li><b>Por número.</b> «12» o «f. 12» encuentran la ficha 12.</li>
+            <li><b><kbd class="mod">⌘</kbd><kbd>↵</kbd></b> abre la ficha en su pasaje del PDF.</li>
+          </ul>
+        </div>
+
+        <div class="demo bus-demo" id="busDemo" aria-label="Demostración animada del Buscador">
+          <div class="demo-scaler" id="busScaler" style="width:960px;height:560px">
+            <div class="win" id="busWin" aria-hidden="true">
+              <div class="win-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="win-project">Tesis doctoral <span class="chev">▾</span></span>
+                <span class="win-tabs">
+                  <span data-btab="lector">Biblioteca</span>
+                  <span data-btab="fichero">Fichero</span>
+                  <span data-btab="escritura" class="on">Escritura</span>
+                </span>
+              </div>
+
+              <div class="scene on" data-bscene="escritura">
+                <div class="write">
+                  <div class="editor">
+                    <div class="ed-bar"><span class="seg"><span class="on">Markdown</span><span>Texto</span></span><span class="ed-file">cap-3.md</span></div>
+                    <div class="ed-body"><span class="md-h"><span class="md-mark">## </span>3. Naturaleza común</span>
+
+La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <span class="ref ins">{f. 49}</span> Pero entonces hay que explicar qué la contrae aquí, en este individuo, y no en otro<i class="caret"></i></div>
+                  </div>
+                  <div class="preview">
+                    <div class="ed-bar"><span class="seg"><span class="on">Vista final</span><span>Fichas</span></span></div>
+                    <div class="pv-body">
+                      <h3>3. Naturaleza común</h3>
+                      <p>La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. «La naturaleza, de suyo, no es ni universal ni singular».<sup>1</sup> Pero entonces hay que explicar qué la contrae aquí, en este individuo, y no en otro</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scene" data-bscene="lector">
+                <div class="reader-bar">
+                  <span class="rb-back">← Escritura</span>
+                  <span class="rb-title"><b>De Tal 2017</b><small>La forma y el individuo</small></span>
+                  <span class="rb-spacer"></span>
+                  <span class="rb-sheet">Hoja <span class="rb-box">8</span> de 30</span>
+                  <span class="rb-page">Ficha 51 · p. 68</span>
+                </div>
+                <div class="pdf-area bus-pdf">
+                  <div class="pdf-page">
+                    <div class="pdf-head"><span>68</span><span>FULANA DE TAL</span></div>
+                    <p>La pregunta por el principio de individuación no es, para Escoto, una cuestión
+                      lateral. De su respuesta depende cómo se entienda la relación entre la naturaleza
+                      común y el singular que la porta.</p>
+                    <p><span class="bus-hl" id="busHl">Lo que hace que este individuo sea este, y no otro, no puede ser una mera
+                      negación: tiene que ser algo positivo, intrínseco a la cosa misma.</span></p>
+                    <p>Así se descartan, una tras otra, las soluciones que apelaban a la cantidad, a la
+                      materia o a la existencia actual.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pal-backdrop" id="palBackdrop">
+                <div class="pal">
+                  <div class="pal-input"><span class="pal-icon">⌕</span><span class="pal-q" id="palQ"></span><i class="caret"></i><span class="pal-ph" id="palPh">Busca fichas, textos y fuentes, o una acción…</span><span class="pal-total" id="palTotal"></span></div>
+                  <div class="pal-list" id="palList"></div>
+                  <div class="pal-foot"><span id="palHint"></span><span><kbd>↑</kbd><kbd>↓</kbd> elegir · <kbd>esc</kbd> cerrar</span></div>
+                </div>
+              </div>
+
+              <div class="keyhint" id="keyhint"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="arch-label" id="a-mas"><div class="wrap"><span class="st on">En uso</span><b>Y además: funciones en pestañas</b><small>index.html</small></div></div>
+    <!-- ───────────── Más funciones ─────────────
+         Cada <article class="feat-panel"> es una pestaña: data-tab es su nombre y,
+         si lleva data-soon, aparece con esa etiqueta. Para añadir, quitar o
+         reordenar funciones basta con mover estos <article>. -->
+    <section class="section feats" id="mas">
+      <div class="wrap">
+        <p class="eyebrow center-e">Y además</p>
+        <h2 class="center-h">Pensado para escribir una tesis.</h2>
+        <div class="feat-tabs" role="tablist" aria-label="Funciones"></div>
+        <div class="feat-panels">
+          <article class="feat-panel" id="citar" data-tab="Citar con un número">
+            <div class="split">
+        <div>
+          <p class="eyebrow">Citar es escribir un número</p>
+          <h2>Llaves para la cita, corchetes para la nota.</h2>
+          <p class="body">
+            El número de la ficha es todo lo que necesitas recordar. Si lo olvidas, la pestaña
+            «Fichas» del panel de la derecha la busca y la inserta por ti.
+          </p>
+        </div>
+        <dl class="syntax">
+          <div><dt><code class="ins">{f. 51}</code></dt><dd>La cita en el texto, con su nota al pie</dd></div>
+          <div><dt><code class="cit">[f. 51]</code></dt><dd>Solo la nota al pie</dd></div>
+          <div><dt><code class="ins">{f. 51 «una mera negación»}</code></dt><dd>Solo ese pedazo de la cita</dd></div>
+          <div><dt><code class="cit">[f. 51, p. 70]</code></dt><dd>La nota, con otra página</dd></div>
+          <div><dt><code class="cit">[cf. f. 51; f. 60]</code></dt><dd>Una nota con dos fichas y un prefijo</dd></div>
+        </dl>
+      </div>
+          </article>
+
+          <article class="feat-panel stack" id="datos" data-tab="Tus datos. Siempre.">
+            <div class="datos-head">
+          <p class="eyebrow">Archivos que puedes leer, sin Organon también</p>
+          <h2>Tus datos. <em>Siempre.</em></h2>
+          <p class="body">
+            Un proyecto es una carpeta cualquiera. Las fichas y las fuentes se guardan en JSON, tus
+            textos en Markdown y el fichero sale a CSV para cualquier hoja de cálculo: texto plano que
+            puedes abrir, copiar, versionar con git o sincronizar. El PDF original no se toca.
+          </p>
+          <p class="hint">Pasa el cursor por un archivo para verlo por dentro.</p>
+        </div>
+        <div class="finder" id="finder">
+          <div class="finder-bar"><span class="dots"><i></i><i></i><i></i></span><span class="finder-path">Tesis doctoral</span><span class="finder-name" id="finderName">fichas.json</span></div>
+          <div class="finder-body">
+            <div class="files" role="tablist" aria-label="Archivos del proyecto">
+            <button class="file on" data-f="0" type="button"><span class="fn"><span class="ext ext-json">json</span>fichas.json</span><em>tus fichas</em></button>
+            <button class="file" data-f="1" type="button"><span class="fn"><span class="ext ext-json">json</span>fuentes.json</span><em>fuentes y paginación</em></button>
+            <button class="file" data-f="2" type="button"><span class="fn"><span class="ext ext-json">json</span>organon.json</span><em>ajustes y columnas</em></button>
+            <button class="file" data-f="3" type="button"><span class="fn"><span class="ext ext-md">md</span>escritura/cap-2.md</span><em>un .md por texto</em></button>
+            <button class="file" data-f="4" type="button"><span class="fn"><span class="ext ext-csv">csv</span>fichero.csv</span><em>al exportar el fichero</em></button>
+            <div class="file static"><span class="fn"><span class="ext ext-dir">dir</span>pdfs/</span><em>los PDF, intactos</em></div>
+            </div>
+            <div class="codes">
+          <pre class="code on" data-f="0" aria-label="Contenido de fichas.json">{
+  <span class="k">"format"</span>: <span class="n">1</span>,
+  <span class="k">"fichas"</span>: [
+    {
+      <span class="k">"num"</span>: <span class="n">51</span>,
+      <span class="k">"notaPermanente"</span>: <span class="s">"La individuación exige un principio positivo"</span>,
+      <span class="k">"cita"</span>: <span class="s">"Lo que hace que este individuo sea este, y no otro, no puede ser una mera negación: tiene que ser algo positivo, intrínseco a la cosa misma."</span>,
+      <span class="k">"pageLabel"</span>: <span class="s">"68"</span>,
+      <span class="k">"tags"</span>: [<span class="s">"individuación"</span>, <span class="s">"Escoto"</span>],
+      <span class="k">"notas"</span>: <span class="s">""</span>,
+      <span class="k">"sourceId"</span>: <span class="s">"detal-2017"</span>,
+      <span class="k">"createdAt"</span>: <span class="s">"2026-12-15T18:42:07Z"</span>
+    }
+  ]
+}</pre>
+          <pre class="code" data-f="1" aria-label="Contenido de fuentes.json">[
+  {
+    <span class="k">"id"</span>: <span class="s">"detal-2017"</span>,
+    <span class="k">"type"</span>: <span class="s">"article-journal"</span>,
+    <span class="k">"author"</span>: [{ <span class="k">"family"</span>: <span class="s">"De Tal"</span>, <span class="k">"given"</span>: <span class="s">"Fulana"</span> }],
+    <span class="k">"title"</span>: <span class="s">"La forma y el individuo"</span>,
+    <span class="k">"container-title"</span>: <span class="s">"Revista Imaginaria de Filosofía"</span>,
+    <span class="k">"volume"</span>: <span class="s">"12"</span>,
+    <span class="k">"issued"</span>: { <span class="k">"date-parts"</span>: [[<span class="n">2017</span>]] },
+    <span class="k">"page"</span>: <span class="s">"61-90"</span>,
+    <span class="k">"pdf"</span>: <span class="s">"pdfs/detal-2017.pdf"</span>,
+    <span class="k">"pagination"</span>: { <span class="k">"sheet"</span>: <span class="n">8</span>, <span class="k">"label"</span>: <span class="s">"68"</span> }
+  }
+]</pre>
+          <pre class="code" data-f="2" aria-label="Contenido de organon.json">{
+  <span class="k">"nombre"</span>: <span class="s">"Tesis doctoral"</span>,
+  <span class="k">"estilo"</span>: <span class="s">"chicago-note-bibliography"</span>,
+  <span class="k">"idioma"</span>: <span class="s">"es"</span>,
+  <span class="k">"ficheros"</span>: [
+    {
+      <span class="k">"nombre"</span>: <span class="s">"Principal"</span>,
+      <span class="k">"marcador"</span>: <span class="s">"f."</span>,
+      <span class="k">"columns"</span>: [
+        { <span class="k">"header"</span>: <span class="s">"ID"</span>, <span class="k">"field"</span>: <span class="s">"num"</span> },
+        { <span class="k">"header"</span>: <span class="s">"Cita"</span>, <span class="k">"field"</span>: <span class="s">"cita"</span>, <span class="k">"width"</span>: <span class="n">400</span> },
+        { <span class="k">"header"</span>: <span class="s">"Estado"</span>, <span class="k">"field"</span>: <span class="s">"extra"</span>, <span class="k">"kind"</span>: <span class="s">"lista"</span>,
+          <span class="k">"options"</span>: [<span class="s">"Pendiente"</span>, <span class="s">"En curso"</span>, <span class="s">"Lista"</span>] }
+      ]
+    }
+  ]
+}</pre>
+          <pre class="code" data-f="3" aria-label="Contenido de escritura/cap-2.md"><span class="h"><span class="m">## </span>2. El principio positivo</span>
+
+Escoto rechaza las soluciones que individúan por algo
+negativo. <span class="ri">{f. 51}</span> De ahí que la <span class="m">*</span><i>haecceitas</i><span class="m">*</span> no pueda
+entenderse como una privación. <span class="rc">[cf. f. 49]</span>
+
+<span class="h"><span class="m">## </span>3. Naturaleza común</span>
+
+<span class="m">- </span>Unidad menor que la numérica <span class="rc">[f. 48]</span>
+<span class="m">- </span>¿Contracción o composición? <span class="rc">[f. 47]</span></pre>
+          <pre class="code" data-f="4" aria-label="Contenido de fichero.csv"><span class="ch">ID,Nota permanente,Cita,Fuente,Página,Tags</span>
+<span class="n">47</span>,La contracción de la naturaleza,<span class="s">"La naturaleza queda…"</span>,Mengano 2003,<span class="n">110</span>,Escoto
+<span class="n">48</span>,Unidad menor que la numérica,<span class="s">"Hay una unidad…"</span>,Mengano 2003,<span class="n">114-15</span>,unidad
+<span class="n">49</span>,Naturaleza común y singularidad,<span class="s">"La naturaleza, de suyo…"</span>,De Tal 2017,<span class="n">64</span>,individuación
+<span class="n">50</span>,Contra la individuación por la cantidad,<span class="s">"Si la cantidad…"</span>,De Tal 2017,<span class="n">66-67</span>,cantidad
+<span class="n">51</span>,La individuación exige un principio positivo,<span class="s">"Lo que hace que este individuo sea este, y no otro…"</span>,De Tal 2017,<span class="n">68</span>,<span class="s">"individuación, Escoto"</span></pre>
+            </div>
+          </div>
+        </div>
+        <p class="privacy">Organon solo se conecta a internet cuando buscas una fuente por DOI o por ISBN, y solo envía ese identificador.</p>
+          </article>
+
+          <article class="feat-panel" id="canonicas" data-tab="Referencias canónicas" data-soon="Próximamente">
+            <div class="split">
+              <div>
+                <p class="eyebrow">Próximamente</p>
+                <h2>Cita a Platón como se cita a Platón.</h2>
+                <p class="body">
+                  Los clásicos no se citan por página: se citan por la referencia canónica de la obra,
+                  «327a», «1094a1», «<i>Ord.</i> II, d. 3, q. 1, n. 29». Organon leerá las marcas del margen
+                  de tu edición y, igual que hoy deduce la página impresa, te dará la referencia exacta
+                  del pasaje que seleccionas, en cualquier traducción.
+                </p>
+                <p class="fine">Platón (Stephanus), Aristóteles (Bekker), Escoto (<i>Ordinatio</i>) y párrafos numerados, y cualquier otro esquema que definas.</p>
+              </div>
+              <div class="canon" aria-hidden="true">
+                <div class="canon-page">
+                  <div class="canon-head"><span>REPÚBLICA · LIBRO I</span><span>27</span></div>
+                  <div class="canon-row"><span class="cm">327a</span><i class="ln"></i></div>
+                  <div class="canon-row"><span class="cm"></span><i class="ln"></i></div>
+                  <div class="canon-row sel"><span class="cm"></span><i class="ln s1"></i></div>
+                  <div class="canon-row sel"><span class="cm">b</span><i class="ln"></i></div>
+                  <div class="canon-row sel"><span class="cm"></span><i class="ln s2"></i></div>
+                  <div class="canon-row"><span class="cm"></span><i class="ln"></i></div>
+                  <div class="canon-row"><span class="cm">c</span><i class="ln"></i></div>
+                  <div class="canon-row"><span class="cm"></span><i class="ln s3"></i></div>
+                </div>
+                <div class="canon-chips">
+                  <span class="canon-chip muted">Hoja 31 · p. 27</span>
+                  <span class="canon-chip">Se cita: <b>327a–b</b></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="arch-label" id="a-descargar"><div class="wrap"><span class="st on">En uso</span><b>Descargar, en granate</b><small>index.html</small></div></div>
+    <!-- ───────────── Descargar ───────────── -->
+    <section class="section download" id="descargar">
+      <div class="wrap">
+        <img src="assets/icon.png" alt="" width="72" height="72" class="dl-icon">
+        <h2>Empieza por un PDF.</h2>
+        <p class="body center">De una fuente a un capítulo con notas al pie, en cinco minutos.</p>
+        <div class="dl-grid">
+          <a class="dl" data-os="mac" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.9.0/Organon-0.9.0-macos-arm64.zip">
+            <span class="dl-os">macOS</span>
+            <span class="dl-what">Apple Silicon (M1 o posterior)</span>
+            <span class="dl-file">.zip</span>
+          </a>
+          <a class="dl" data-os="mac-intel" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.9.0/Organon-0.9.0-macos-x64.zip">
+            <span class="dl-os">macOS</span>
+            <span class="dl-what">Intel</span>
+            <span class="dl-file">.zip</span>
+          </a>
+          <a class="dl" data-os="win" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.9.0/Organon-0.9.0-windows-x64-setup.exe">
+            <span class="dl-os">Windows</span>
+            <span class="dl-what">64 bits (Windows 10 u 11)</span>
+            <span class="dl-file">instalador .exe</span>
+          </a>
+        </div>
+        <p class="fine center">
+          Versión 0.9.0 · <a href="https://github.com/La-Borbolla-Editorial/organon/releases">Todas las versiones</a> ·
+          <a href="https://la-borbolla-editorial.github.io/organon/empezar/instalacion/">Cómo instalarla</a> ·
+          <a href="tutorial.html">Tutorial de cinco minutos</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="arch-label" id="a-r-pagina"><div class="wrap"><span class="st off">Retirada</span><b>La página correcta</b><small>quitada el 15 dic</small></div></div>
+    <section class="section page-section">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">La página correcta</p>
+          <h2>La hoja del PDF casi nunca es la página que hay que citar.</h2>
+          <p class="body">
+            Organon lee los números impresos en encabezados y pies, deduce la paginación y te
+            pide confirmarla una vez por fuente. Admite preliminares en romanos, hojas dobles
+            escaneadas y tramos sin numerar. Antes de guardar cada ficha te enseña la página que
+            se citará, y siempre puedes corregirla a mano.
+          </p>
+        </div>
+        <div class="sheets" aria-label="Ejemplo: las hojas del PDF y sus páginas impresas">
+          <div class="sheet"><span class="pl">—</span><span class="sl">hoja 1</span></div>
+          <div class="sheet"><span class="pl">i</span><span class="sl">hoja 2</span></div>
+          <div class="sheet"><span class="pl">ii</span><span class="sl">hoja 3</span></div>
+          <div class="sheet"><span class="pl">61</span><span class="sl">hoja 4</span></div>
+          <div class="sheet"><span class="pl">…</span><span class="sl">…</span></div>
+          <div class="sheet hit"><span class="pl">68</span><span class="sl">hoja 8</span></div>
+          <div class="sheet"><span class="pl">69</span><span class="sl">hoja 9</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="arch-label" id="a-r-grid"><div class="wrap"><span class="st off">Retirada</span><b>Rejilla de seis funciones</b><small>cambiada por las tres tarjetas</small></div></div>
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow center-e">Tres herramientas, una sola</p>
+        <h2 class="center-h">Lo que antes pedía un gestor de referencias,<br>una hoja de cálculo y un procesador de textos.</h2>
+        <div class="grid">
+          <article class="feat tool"><h3>Lector</h3><p>Resaltados, notas al margen y recortes. Cada ficha lleva la página impresa correcta, no la hoja del PDF, y un clic te devuelve al pasaje exacto.</p></article>
+          <article class="feat tool"><h3>Fichero</h3><p>Una tabla como una hoja de cálculo: busca, ordena, filtra por columna y añade columnas propias. CSV de ida y vuelta con Google Sheets.</p></article>
+          <article class="feat tool"><h3>Escritura</h3><p>Markdown citando fichas. Organon numera las notas, compone la bibliografía y te deja ver cualquier ficha dentro del texto sin pegarla.</p></article>
+          <article class="feat"><h3>Biblioteca</h3><p>Añade fuentes con un DOI o un ISBN, a mano o importándolas en BibTeX, BibLaTeX o CSL JSON, y adjunta su PDF.</p></article>
+          <article class="feat"><h3>Citas con formato</h3><p>Chicago (notas o autor-año), APA y MLA, en español o en inglés. Obras canónicas con su referencia propia. Cualquier estilo CSL se añade con su archivo.</p></article>
+          <article class="feat"><h3>Exportación</h3><p>Word con notas al pie de verdad, PDF y Markdown. Y un «PDF con fichas»: tu texto con cada ficha desplegada debajo, para trabajar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="arch-label" id="a-r-citar"><div class="wrap"><span class="st off">Retirada</span><b>Citar es escribir un número, como sección</b><small>pasó a una pestaña</small></div></div>
+    <!-- ───────────── Sintaxis ───────────── -->
+    <section class="section syntax-section">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Citar es escribir un número</p>
+          <h2>Llaves para la cita, corchetes para la nota.</h2>
+          <p class="body">
+            El número de la ficha es todo lo que necesitas recordar. Si lo olvidas, la pestaña
+            «Fichas» del panel de la derecha la busca y la inserta por ti.
+          </p>
+        </div>
+        <dl class="syntax">
+          <div><dt><code class="ins">{f. 51}</code></dt><dd>La cita en el texto, con su nota al pie</dd></div>
+          <div><dt><code class="cit">[f. 51]</code></dt><dd>Solo la nota al pie</dd></div>
+          <div><dt><code class="ins">{f. 51 «una mera negación»}</code></dt><dd>Solo ese pedazo de la cita</dd></div>
+          <div><dt><code class="cit">[f. 51, p. 70]</code></dt><dd>La nota, con otra página</dd></div>
+          <div><dt><code class="cit">[cf. f. 51; f. 60]</code></dt><dd>Una nota con dos fichas y un prefijo</dd></div>
+        </dl>
+      </div>
+    </section>
+
+
+    <div class="arch-label" id="a-r-arbol"><div class="wrap"><span class="st off">Retirada</span><b>Tus datos: árbol de archivos</b><small>cambiado por la carpeta con vista previa</small></div></div>
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Tus datos</p>
+          <h2>Tu tesis vive en una carpeta tuya.</h2>
+          <p class="body">
+            Un proyecto es una carpeta cualquiera. Dentro quedan las fuentes, los PDF, las
+            fichas y tus textos, en archivos legibles que puedes abrir, copiar, versionar con git
+            o sincronizar. El PDF original no se toca. Organon solo se conecta a internet
+            cuando buscas una fuente por DOI o por ISBN, y solo envía ese identificador.
+          </p>
+        </div>
+        <div class="tree" aria-label="Contenido de la carpeta de un proyecto">
+          <div class="t-root">Tesis doctoral/</div>
+          <div><span>organon.json</span><em>ajustes y ficheros</em></div>
+          <div><span>fuentes.json</span><em>fuentes y paginación</em></div>
+          <div><span>fichas.json</span><em>tus fichas</em></div>
+          <div><span>marcas.json</span><em>resaltados y notas</em></div>
+          <div><span>pdfs/</span><em>los PDF adjuntos</em></div>
+          <div><span>escritura/</span><em>un .md por texto</em></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="arch-label" id="a-r-datos"><div class="wrap"><span class="st off">Retirada</span><b>Tus datos: carpeta con vista previa, como sección</b><small>pasó a una pestaña</small></div></div>
+    <!-- ───────────── Datos ───────────── -->
+    <section class="section">
+      <div class="wrap">
+        <div class="datos-head">
+          <p class="eyebrow">Tus datos</p>
+          <h2>Archivos que puedes leer.<br><em>Sin Organon, también.</em></h2>
+          <p class="body">
+            Un proyecto es una carpeta cualquiera. Las fichas y las fuentes se guardan en JSON, tus
+            textos en Markdown y el fichero sale a CSV para cualquier hoja de cálculo: texto plano que
+            puedes abrir, copiar, versionar con git o sincronizar. El PDF original no se toca.
+          </p>
+          <p class="hint">Pasa el cursor por un archivo para verlo por dentro.</p>
+        </div>
+        <div class="finder static">
+          <div class="finder-bar"><span class="dots"><i></i><i></i><i></i></span><span class="finder-path">Tesis doctoral</span><span class="finder-name">fichas.json</span></div>
+          <div class="finder-body">
+            <div class="files" role="tablist" aria-label="Archivos del proyecto">
+            <button class="file on" data-old-f="0" type="button"><span class="fn"><span class="ext ext-json">json</span>fichas.json</span><em>tus fichas</em></button>
+            <button class="file" data-old-f="1" type="button"><span class="fn"><span class="ext ext-json">json</span>fuentes.json</span><em>fuentes y paginación</em></button>
+            <button class="file" data-old-f="2" type="button"><span class="fn"><span class="ext ext-json">json</span>organon.json</span><em>ajustes y columnas</em></button>
+            <button class="file" data-old-f="3" type="button"><span class="fn"><span class="ext ext-md">md</span>escritura/cap-2.md</span><em>un .md por texto</em></button>
+            <button class="file" data-old-f="4" type="button"><span class="fn"><span class="ext ext-csv">csv</span>fichero.csv</span><em>al exportar el fichero</em></button>
+            <div class="file static"><span class="fn"><span class="ext ext-dir">dir</span>pdfs/</span><em>los PDF, intactos</em></div>
+            </div>
+            <div class="codes">
+          <pre class="code on" style="opacity:1;transform:none" data-old-f="0" aria-label="Contenido de fichas.json">{
+  <span class="k">"format"</span>: <span class="n">1</span>,
+  <span class="k">"fichas"</span>: [
+    {
+      <span class="k">"num"</span>: <span class="n">51</span>,
+      <span class="k">"notaPermanente"</span>: <span class="s">"La individuación exige un principio positivo"</span>,
+      <span class="k">"cita"</span>: <span class="s">"Lo que hace que este individuo sea este, y no otro, no puede ser una mera negación: tiene que ser algo positivo, intrínseco a la cosa misma."</span>,
+      <span class="k">"pageLabel"</span>: <span class="s">"68"</span>,
+      <span class="k">"tags"</span>: [<span class="s">"individuación"</span>, <span class="s">"Escoto"</span>],
+      <span class="k">"notas"</span>: <span class="s">""</span>,
+      <span class="k">"sourceId"</span>: <span class="s">"detal-2017"</span>,
+      <span class="k">"createdAt"</span>: <span class="s">"2026-12-15T18:42:07Z"</span>
+    }
+  ]
+}</pre>
+          <pre class="code" style="display:none" data-old-f="1" aria-label="Contenido de fuentes.json">[
+  {
+    <span class="k">"id"</span>: <span class="s">"detal-2017"</span>,
+    <span class="k">"type"</span>: <span class="s">"article-journal"</span>,
+    <span class="k">"author"</span>: [{ <span class="k">"family"</span>: <span class="s">"De Tal"</span>, <span class="k">"given"</span>: <span class="s">"Lucía"</span> }],
+    <span class="k">"title"</span>: <span class="s">"La forma y el individuo"</span>,
+    <span class="k">"container-title"</span>: <span class="s">"Revista Imaginaria de Filosofía"</span>,
+    <span class="k">"volume"</span>: <span class="s">"12"</span>,
+    <span class="k">"issued"</span>: { <span class="k">"date-parts"</span>: [[<span class="n">2017</span>]] },
+    <span class="k">"page"</span>: <span class="s">"61-90"</span>,
+    <span class="k">"pdf"</span>: <span class="s">"pdfs/detal-2017.pdf"</span>,
+    <span class="k">"pagination"</span>: { <span class="k">"sheet"</span>: <span class="n">8</span>, <span class="k">"label"</span>: <span class="s">"68"</span> }
+  }
+]</pre>
+          <pre class="code" style="display:none" data-old-f="2" aria-label="Contenido de organon.json">{
+  <span class="k">"nombre"</span>: <span class="s">"Tesis doctoral"</span>,
+  <span class="k">"estilo"</span>: <span class="s">"chicago-note-bibliography"</span>,
+  <span class="k">"idioma"</span>: <span class="s">"es"</span>,
+  <span class="k">"ficheros"</span>: [
+    {
+      <span class="k">"nombre"</span>: <span class="s">"Principal"</span>,
+      <span class="k">"marcador"</span>: <span class="s">"f."</span>,
+      <span class="k">"columns"</span>: [
+        { <span class="k">"header"</span>: <span class="s">"ID"</span>, <span class="k">"field"</span>: <span class="s">"num"</span> },
+        { <span class="k">"header"</span>: <span class="s">"Cita"</span>, <span class="k">"field"</span>: <span class="s">"cita"</span>, <span class="k">"width"</span>: <span class="n">400</span> },
+        { <span class="k">"header"</span>: <span class="s">"Estado"</span>, <span class="k">"field"</span>: <span class="s">"extra"</span>, <span class="k">"kind"</span>: <span class="s">"lista"</span>,
+          <span class="k">"options"</span>: [<span class="s">"Pendiente"</span>, <span class="s">"En curso"</span>, <span class="s">"Lista"</span>] }
+      ]
+    }
+  ]
+}</pre>
+          <pre class="code" style="display:none" data-old-f="3" aria-label="Contenido de escritura/cap-2.md"><span class="h"><span class="m">## </span>2. El principio positivo</span>
+
+Escoto rechaza las soluciones que individúan por algo
+negativo. <span class="ri">{f. 51}</span> De ahí que la <span class="m">*</span><i>haecceitas</i><span class="m">*</span> no pueda
+entenderse como una privación. <span class="rc">[cf. f. 49]</span>
+
+<span class="h"><span class="m">## </span>3. Naturaleza común</span>
+
+<span class="m">- </span>Unidad menor que la numérica <span class="rc">[f. 48]</span>
+<span class="m">- </span>¿Contracción o composición? <span class="rc">[f. 47]</span></pre>
+          <pre class="code" style="display:none" data-old-f="4" aria-label="Contenido de fichero.csv"><span class="ch">ID,Nota permanente,Cita,Fuente,Página,Tags</span>
+<span class="n">47</span>,La contracción de la naturaleza,<span class="s">"La naturaleza queda…"</span>,Mengano 2003,<span class="n">110</span>,Escoto
+<span class="n">48</span>,Unidad menor que la numérica,<span class="s">"Hay una unidad…"</span>,Mengano 2003,<span class="n">114-15</span>,unidad
+<span class="n">49</span>,Naturaleza común y singularidad,<span class="s">"La naturaleza, de suyo…"</span>,De Tal 2017,<span class="n">64</span>,individuación
+<span class="n">50</span>,Contra la individuación por la cantidad,<span class="s">"Si la cantidad…"</span>,De Tal 2017,<span class="n">66-67</span>,cantidad
+<span class="n">51</span>,La individuación exige un principio positivo,<span class="s">"Lo que hace que este individuo sea este, y no otro…"</span>,De Tal 2017,<span class="n">68</span>,<span class="s">"individuación, Escoto"</span></pre>
+            </div>
+          </div>
+        </div>
+        <p class="privacy">Organon solo se conecta a internet cuando buscas una fuente por DOI o por ISBN, y solo envía ese identificador.</p>
+      </div>
+    </section>
+
+
+    <div class="arch-label" id="a-r-descarga"><div class="wrap"><span class="st off">Retirada</span><b>Descarga clara con notas de instalación</b><small>notas movidas a la documentación</small></div></div>
+    <section class="section download-v1">
+      <div class="wrap">
+        <img src="assets/icon.png" alt="" width="72" height="72" class="dl-icon">
+        <h2>Empieza por un PDF.</h2>
+        <p class="body center">De una fuente a un capítulo con notas al pie, en cinco minutos.</p>
+        <div class="dl-grid">
+          <a class="dl mine" href="#"><span class="dl-os">macOS</span><span class="dl-what">Apple Silicon (M1 o posterior)</span><span class="dl-file">.zip</span></a>
+          <a class="dl" href="#"><span class="dl-os">macOS</span><span class="dl-what">Intel</span><span class="dl-file">.zip</span></a>
+          <a class="dl" href="#"><span class="dl-os">Windows</span><span class="dl-what">64 bits (Windows 10 u 11)</span><span class="dl-file">instalador .exe</span></a>
+        </div>
+        <div class="install-notes">
+          <p><b>En macOS</b> la app no está firmada. Muévela a Aplicaciones y, la primera vez, quita la cuarentena desde la Terminal:
+            <code>xattr -dr com.apple.quarantine /Applications/Organon.app</code></p>
+          <p><b>En Windows</b>, si aparece «Windows protegió tu PC», pulsa <i>Más información</i> y luego <i>Ejecutar de todas formas</i>.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="arch-label" id="a-r-textos"><div class="wrap"><span class="st off">Retirada</span><b>Textos retirados</b><small>titulares y nombres anteriores</small></div></div>
+    <section class="arch-copy">
+      <div class="wrap">
+        <dl>
+          <dt>Titular del inicio, 1.ª versión</dt><dd>Lee, ficha, escribe. <em>Cada cita en su página.</em></dd>
+          <dt>Botón secundario del inicio</dt><dd>Ver cómo funciona (ancla a la demo)</dd>
+          <dt>Título de Funciones, 1.ª</dt><dd>Lo que antes pedía Zotero, una hoja de cálculo y un procesador de textos.</dd>
+          <dt>Título de Funciones, 2.ª</dt><dd>Lo que antes pedía un gestor de referencias, una hoja de cálculo y un procesador de textos.</dd>
+          <dt>Título de Funciones, 3.ª</dt><dd>Una ficha une las tres.</dd>
+          <dt>Título de Funciones, 4.ª</dt><dd>Un flujo une los tres.</dd>
+          <dt>Tus datos, 1.ª</dt><dd>Tu tesis vive en una carpeta tuya.</dd>
+          <dt>Tus datos, 2.ª</dt><dd>Archivos que puedes leer. <em>Sin Organon, también.</em></dd>
+          <dt>Ejemplos</dt><dd>Los nombres de autor pasaron a ser obviamente inventados: Fulana de Tal y Mengano.</dd>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+  <script src="demo.js?v=19"></script>
+</body>
+</html>

@@ -53,6 +53,32 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
     }, { threshold: 0.4 }).observe(tools);
   }
 
+  /* «Y además»: tabs built from each <article class="feat-panel"> */
+  const panels = $$('.feat-panel'), tabBar = $('.feat-tabs');
+  if (tabBar && panels.length) {
+    const tabs = panels.map((p, i) => {
+      const b = document.createElement('button');
+      b.className = 'feat-tab'; b.type = 'button'; b.role = 'tab'; b.id = 'tab-' + p.id;
+      b.setAttribute('aria-controls', p.id); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+      b.textContent = p.dataset.tab;
+      if (p.dataset.soon) b.insertAdjacentHTML('beforeend', ` <span class="soon">${p.dataset.soon}</span>`);
+      b.addEventListener('click', () => select(i));
+      b.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { const n = (i + d + panels.length) % panels.length; select(n); tabs[n].focus(); }
+      });
+      tabBar.append(b);
+      return b;
+    });
+    function select(i) {
+      panels.forEach((p, k) => { p.classList.toggle('on', k === i); p.toggleAttribute('inert', k !== i); });
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    }
+    const fromHash = () => { const i = panels.findIndex(p => '#' + p.id === location.hash); if (i >= 0) { select(i); $('#mas').scrollIntoView(); } return i; };
+    if (fromHash() < 0) select(0);
+    addEventListener('hashchange', fromHash);
+  }
+
   /* Nav border on scroll */
   const nav = $('.nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });

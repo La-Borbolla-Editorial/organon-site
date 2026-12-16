@@ -7,7 +7,7 @@
   <meta name="description" content="Lector de PDF, fichero y editor para escribir una tesis. Marca un pasaje y obtén una ficha con la cita, la fuente y la página impresa correcta; luego escribe citando tus fichas.">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/EBGaramond-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 
@@ -335,9 +335,18 @@ La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <spa
       </div>
     </section>
 
-    <!-- ───────────── Sintaxis ───────────── -->
-    <section class="section syntax-section">
-      <div class="wrap split">
+    <!-- ───────────── Más funciones ─────────────
+         Cada <article class="feat-panel"> es una pestaña: data-tab es su nombre y,
+         si lleva data-soon, aparece con esa etiqueta. Para añadir, quitar o
+         reordenar funciones basta con mover estos <article>. -->
+    <section class="section feats" id="mas">
+      <div class="wrap">
+        <p class="eyebrow center-e">Y además</p>
+        <h2 class="center-h">Pensado para escribir una tesis.</h2>
+        <div class="feat-tabs" role="tablist" aria-label="Funciones"></div>
+        <div class="feat-panels">
+          <article class="feat-panel" id="citar" data-tab="Citar con un número">
+            <div class="split">
         <div>
           <p class="eyebrow">Citar es escribir un número</p>
           <h2>Llaves para la cita, corchetes para la nota.</h2>
@@ -354,14 +363,12 @@ La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <spa
           <div><dt><code class="cit">[cf. f. 51; f. 60]</code></dt><dd>Una nota con dos fichas y un prefijo</dd></div>
         </dl>
       </div>
-    </section>
+          </article>
 
-    <!-- ───────────── Datos ───────────── -->
-    <section class="section" id="datos">
-      <div class="wrap">
-        <div class="datos-head">
-          <p class="eyebrow">Tus datos</p>
-          <h2>Archivos que puedes leer.<br><em>Sin Organon, también.</em></h2>
+          <article class="feat-panel stack" id="datos" data-tab="Tus datos. Siempre.">
+            <div class="datos-head">
+          <p class="eyebrow">Archivos que puedes leer, sin Organon también</p>
+          <h2>Tus datos. <em>Siempre.</em></h2>
           <p class="body">
             Un proyecto es una carpeta cualquiera. Las fichas y las fuentes se guardan en JSON, tus
             textos en Markdown y el fichero sale a CSV para cualquier hoja de cálculo: texto plano que
@@ -447,6 +454,41 @@ entenderse como una privación. <span class="rc">[cf. f. 49]</span>
           </div>
         </div>
         <p class="privacy">Organon solo se conecta a internet cuando buscas una fuente por DOI o por ISBN, y solo envía ese identificador.</p>
+          </article>
+
+          <article class="feat-panel" id="canonicas" data-tab="Referencias canónicas" data-soon="Próximamente">
+            <div class="split">
+              <div>
+                <p class="eyebrow">Próximamente</p>
+                <h2>Cita a Platón como se cita a Platón.</h2>
+                <p class="body">
+                  Los clásicos no se citan por página: se citan por la referencia canónica de la obra,
+                  «327a», «1094a1», «<i>Ord.</i> II, d. 3, q. 1, n. 29». Organon leerá las marcas del margen
+                  de tu edición y, igual que hoy deduce la página impresa, te dará la referencia exacta
+                  del pasaje que seleccionas, en cualquier traducción.
+                </p>
+                <p class="fine">Platón (Stephanus), Aristóteles (Bekker), Escoto (<i>Ordinatio</i>) y párrafos numerados, y cualquier otro esquema que definas.</p>
+              </div>
+              <div class="canon" aria-hidden="true">
+                <div class="canon-page">
+                  <div class="canon-head"><span>REPÚBLICA · LIBRO I</span><span>27</span></div>
+                  <div class="canon-row"><span class="cm">327a</span><i class="ln"></i></div>
+                  <div class="canon-row"><span class="cm"></span><i class="ln"></i></div>
+                  <div class="canon-row sel"><span class="cm"></span><i class="ln s1"></i></div>
+                  <div class="canon-row sel"><span class="cm">b</span><i class="ln"></i></div>
+                  <div class="canon-row sel"><span class="cm"></span><i class="ln s2"></i></div>
+                  <div class="canon-row"><span class="cm"></span><i class="ln"></i></div>
+                  <div class="canon-row"><span class="cm">c</span><i class="ln"></i></div>
+                  <div class="canon-row"><span class="cm"></span><i class="ln s3"></i></div>
+                </div>
+                <div class="canon-chips">
+                  <span class="canon-chip muted">Hoja 31 · p. 27</span>
+                  <span class="canon-chip">Se cita: <b>327a–b</b></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -493,6 +535,6 @@ entenderse como una privación. <span class="rc">[cf. f. 49]</span>
     </div>
   </footer>
 
-  <script src="demo.js?v=18"></script>
+  <script src="demo.js?v=19"></script>
 </body>
 </html>
