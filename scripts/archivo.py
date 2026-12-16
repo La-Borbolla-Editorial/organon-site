@@ -142,7 +142,7 @@ entries = [
     ('hero', 'on', 'Inicio con la demo del flujo', 'index.html', hero),
     ('funciones', 'on', 'Organon une los tres', 'index.html', funciones),
     ('buscador', 'on', 'Buscador (⌘O)', 'index.html', buscador),
-    ('mas', 'on', 'Y además: funciones en pestañas', 'index.html', mas),
+    ('mas', 'on', 'Más funciones, en pestañas', 'index.html', mas),
     ('descargar', 'on', 'Descargar, en granate', 'index.html', descargar),
     ('r-pagina', 'off', 'La página correcta', 'quitada el 15 dic', page_v1),
     ('r-grid', 'off', 'Rejilla de seis funciones', 'cambiada por las tres tarjetas', grid_v1),
