@@ -792,4 +792,4 @@ kbd + kbd { margin-left: 2px; }
 .rot { display: inline-block; font-style: italic; color: #fff3dc; transition: opacity .3s, transform .3s; }
 .rot.out { opacity: 0; transform: translateY(.25em); }
 /* En tarjetas estrechas la etiqueta «Para tu equipo» sube al borde para no tapar el sistema. */
-@media (max-width: 1000px) and (min-width: 721px) { .download .dl.mine::before { top: -10px; right: 12px; } }
+@media (min-width: 641px) and (max-width: 1000px) { .download .dl.mine::before { top: -10px; right: 12px; } }
