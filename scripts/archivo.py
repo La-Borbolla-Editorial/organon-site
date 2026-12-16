@@ -183,7 +183,8 @@ out = head + f'''<body>
       </div>
     </section>
 {body}  </main>
-  <script src="demo.js?v=24"></script>
+  <script src="descargar.js?v=1"></script>
+  <script src="demo.js?v=26"></script>
 </body>
 </html>
 '''

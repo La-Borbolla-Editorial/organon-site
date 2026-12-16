@@ -17,13 +17,6 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
   const stepItems = $$('#steps li');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Download button for the visitor's system */
-  const isWin = IS_WIN;
-  const os = isWin ? 'win' : 'mac';
-  const hero = $('#heroDownload'), mine = $(`.dl[data-os="${os}"]`);
-  $('#heroDownloadLabel').textContent = isWin ? 'Descargar para Windows' : 'Descargar para macOS';
-  if (mine) { hero.href = mine.href; mine.classList.add('mine'); }
-
   /* File previews in «Tus datos»: hover, focus or tap */
   const fileBtns = $$('.file[data-f]'), codes = $$('.code[data-f]'), finderName = $('#finderName');
   function showFile(i) {
@@ -77,26 +70,6 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
     const fromHash = () => { const i = panels.findIndex(p => '#' + p.id === location.hash); if (i >= 0) { select(i); $('#mas').scrollIntoView(); } return i; };
     if (fromHash() < 0) select(0);
     addEventListener('hashchange', fromHash);
-  }
-
-  /* Descarga: «¿Listo para empezar esa tesis?», escribiendo y borrando la obra a máquina */
-  const rot = $('#dlRot');
-  if (rot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const words = rot.dataset.words.split('|');
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    let k = 0, running = false, visible = false;
-    async function loop() {
-      running = true;
-      while (visible) {
-        await wait(1900);
-        for (let t = rot.textContent; t.length; ) { t = t.slice(0, -1); rot.textContent = t; await wait(45); }
-        await wait(250);
-        k = (k + 1) % words.length;
-        for (const ch of words[k]) { rot.textContent += ch; await wait(85 + Math.random() * 50); }
-      }
-      running = false;
-    }
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !running) loop(); }).observe(rot);
   }
 
   /* Nav border on scroll */

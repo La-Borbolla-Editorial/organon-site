@@ -25,3 +25,7 @@ python3 scripts/archivo.py
 Las secciones en uso se copian de `index.html`. Antes de quitar una sección de `index.html`, añádela como «Retirada» en `scripts/archivo.py`.
 
 La sección destacada (hoy, el Buscador) es siempre la función más nueva y notable de la última versión. «Más funciones» tiene siempre algunas funciones en uso y una «Próximamente». Es de pestañas: cada `<article class="feat-panel">` es una. `data-tab` le da nombre y `data-soon` le pone la etiqueta «Próximamente».
+
+## Descarga
+
+La sección «Descargar» es la misma en todas las páginas. Se edita en `index.html` y se copia a las demás con `python3 scripts/sincronizar.py`. Su comportamiento (la tarjeta «Para ti» y la palabra que se escribe a máquina) está en `descargar.js`.
