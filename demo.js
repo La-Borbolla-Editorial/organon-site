@@ -79,19 +79,24 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
     addEventListener('hashchange', fromHash);
   }
 
-  /* Descarga: «¿Listo para empezar esa tesis / novela / ensayo / artículo?» */
+  /* Descarga: «¿Listo para empezar esa tesis?», escribiendo y borrando la obra a máquina */
   const rot = $('#dlRot');
   if (rot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const words = rot.dataset.words.split('|');
-    let k = 0, timer = null;
-    const step = () => {
-      rot.classList.add('out');
-      setTimeout(() => { k = (k + 1) % words.length; rot.textContent = words[k]; rot.classList.remove('out'); }, 320);
-    };
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !timer) timer = setInterval(step, 2200);
-      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
-    }).observe(rot);
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    let k = 0, running = false, visible = false;
+    async function loop() {
+      running = true;
+      while (visible) {
+        await wait(1900);
+        for (let t = rot.textContent; t.length; ) { t = t.slice(0, -1); rot.textContent = t; await wait(45); }
+        await wait(250);
+        k = (k + 1) % words.length;
+        for (const ch of words[k]) { rot.textContent += ch; await wait(85 + Math.random() * 50); }
+      }
+      running = false;
+    }
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !running) loop(); }).observe(rot);
   }
 
   /* Nav border on scroll */

@@ -505,7 +505,7 @@ kbd + kbd { margin-left: 2px; }
 .download .dl.mine .dl-what { color: var(--ink-soft); }
 .download .dl.mine .dl-file { color: var(--accent); }
 .download .dl.mine::before {
-  content: 'Para tu equipo'; position: absolute; top: 16px; right: 16px;
+  content: 'Para ti'; position: absolute; top: -10px; right: 16px;
   font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase;
   color: var(--accent); background: var(--cream); padding: 3px 8px; border-radius: 999px;
 }
@@ -789,7 +789,7 @@ kbd + kbd { margin-left: 2px; }
 .lede-note kbd { font-family: var(--sans); font-size: 12px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--paper); }
 
 /* Descarga: palabra que cambia */
-.rot { display: inline-block; font-style: italic; color: #fff3dc; transition: opacity .3s, transform .3s; }
-.rot.out { opacity: 0; transform: translateY(.25em); }
-/* En tarjetas estrechas la etiqueta «Para tu equipo» sube al borde para no tapar el sistema. */
-@media (min-width: 641px) and (max-width: 1000px) { .download .dl.mine::before { top: -10px; right: 12px; } }
+.rot { font-style: italic; color: #fff3dc; }
+.rot::after { content: ''; display: inline-block; width: 2px; height: .9em; margin-left: 3px; vertical-align: -.08em; background: currentColor; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .rot::after { display: none; } }
