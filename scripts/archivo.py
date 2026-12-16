@@ -23,9 +23,9 @@ def between(s, a, b):
 M = '    <!-- ───────────── '
 hero = between(cur, M + 'Hero', M + 'Funciones')
 hero = hero[:hero.rindex('</section>') + len('</section>')] + '\n'
-funciones = between(cur, M + 'Funciones', M + 'Buscador')
-buscador = between(cur, M + 'Buscador', M + 'Más funciones')
-mas = between(cur, M + 'Más funciones', M + 'Descargar')
+funciones = between(cur, M + 'Funciones', '    <!-- ───────────── Buscador')
+buscador = between(cur, '    <!-- ───────────── Buscador', '    <!-- ───────────── Más funciones')
+mas = between(cur, '    <!-- ───────────── Más funciones', M + 'Descargar')
 descargar = cur[cur.index(M + 'Descargar'):cur.index('  </main>')]
 
 syn_v1 = between(v1, M + 'Sintaxis', M + 'Datos')
@@ -183,7 +183,7 @@ out = head + f'''<body>
       </div>
     </section>
 {body}  </main>
-  <script src="demo.js?v=19"></script>
+  <script src="demo.js?v=20"></script>
 </body>
 </html>
 '''

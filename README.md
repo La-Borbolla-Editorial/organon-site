@@ -24,4 +24,4 @@ python3 scripts/archivo.py
 
 Las secciones en uso se copian de `index.html`. Antes de quitar una sección de `index.html`, añádela como «Retirada» en `scripts/archivo.py`.
 
-La sección «Y además» tiene pestañas: cada `<article class="feat-panel">` es una. `data-tab` le da nombre y `data-soon` le pone la etiqueta «Próximamente».
+La sección destacada (hoy, el Buscador) es siempre la función más nueva y notable de la última versión. «Y además» tiene siempre algunas funciones en uso y una «Próximamente». Es de pestañas: cada `<article class="feat-panel">` es una. `data-tab` le da nombre y `data-soon` le pone la etiqueta «Próximamente».

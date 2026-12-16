@@ -7,7 +7,7 @@
   <meta name="description" content="Lector de PDF, fichero y editor para escribir una tesis. Marca un pasaje y obtén una ficha con la cita, la fuente y la página impresa correcta; luego escribe citando tus fichas.">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/EBGaramond-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
       <nav class="nav-links" aria-label="Secciones">
         <a href="#flujo">Cómo funciona</a>
         <a href="#funciones">Funciones</a>
-        <a href="#datos">Tus datos</a>
+        
         <a href="tutorial.html">Tutorial</a>
         <a href="https://la-borbolla-editorial.github.io/organon/">Documentación</a>
       </nav>
@@ -249,7 +249,10 @@
       </div>
     </section>
 
-    <!-- ───────────── Buscador ───────────── -->
+    <!-- ───────────── Buscador ─────────────
+         Esta sección es siempre la de la función más nueva y notable de la última versión
+         (hoy, el Buscador de la 0.9). Cuando llegue otra, la que sale pasa a una pestaña
+         de «Y además» y esta se guarda en archivo.html. -->
     <section class="section buscador" id="buscador">
       <div class="wrap">
         <div class="bus-head">
@@ -336,6 +339,7 @@ La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <spa
     </section>
 
     <!-- ───────────── Más funciones ─────────────
+         Siempre algunas funciones en uso y una que viene «Próximamente» (data-soon).
          Cada <article class="feat-panel"> es una pestaña: data-tab es su nombre y,
          si lleva data-soon, aparece con esa etiqueta. Para añadir, quitar o
          reordenar funciones basta con mover estos <article>. -->
@@ -365,7 +369,8 @@ La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <spa
       </div>
           </article>
 
-          <article class="feat-panel stack" id="datos" data-tab="Tus datos. Siempre.">
+          <article class="feat-panel" id="datos" data-tab="Tus datos. Siempre.">
+            <div class="split datos-split">
             <div class="datos-head">
           <p class="eyebrow">Archivos que puedes leer, sin Organon también</p>
           <h2>Tus datos. <em>Siempre.</em></h2>
@@ -375,6 +380,7 @@ La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <spa
             puedes abrir, copiar, versionar con git o sincronizar. El PDF original no se toca.
           </p>
           <p class="hint">Pasa el cursor por un archivo para verlo por dentro.</p>
+          <p class="privacy">Organon solo se conecta a internet cuando buscas una fuente por DOI o por ISBN, y solo envía ese identificador.</p>
         </div>
         <div class="finder" id="finder">
           <div class="finder-bar"><span class="dots"><i></i><i></i><i></i></span><span class="finder-path">Tesis doctoral</span><span class="finder-name" id="finderName">fichas.json</span></div>
@@ -453,7 +459,7 @@ entenderse como una privación. <span class="rc">[cf. f. 49]</span>
             </div>
           </div>
         </div>
-        <p class="privacy">Organon solo se conecta a internet cuando buscas una fuente por DOI o por ISBN, y solo envía ese identificador.</p>
+          </div>
           </article>
 
           <article class="feat-panel" id="canonicas" data-tab="Referencias canónicas" data-soon="Próximamente">
@@ -535,6 +541,6 @@ entenderse como una privación. <span class="rc">[cf. f. 49]</span>
     </div>
   </footer>
 
-  <script src="demo.js?v=19"></script>
+  <script src="demo.js?v=20"></script>
 </body>
 </html>

@@ -775,3 +775,12 @@ kbd + kbd { margin-left: 2px; }
 .canon-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; font-family: var(--sans); font-size: 13px; }
 .canon-chip { background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok); padding: 4px 10px; border-radius: 7px; }
 .canon-chip.muted { background: var(--subtle); border-color: var(--line); color: var(--muted); text-decoration: line-through; }
+
+/* Tus datos, como pestaña: texto a la izquierda, carpeta a la derecha */
+.datos-split { grid-template-columns: 5fr 7fr; gap: 60px; }
+.datos-split .finder { margin-top: 0; }
+.datos-split .finder-body { grid-template-columns: 220px 1fr; height: 460px; }
+.datos-split .privacy { text-align: left; margin-top: 18px; }
+.datos-split .hint { margin-top: 18px; }
+.datos-split .code { font-size: 11.5px; }
+@media (max-width: 1000px) { .datos-split { grid-template-columns: 1fr; gap: 36px; } .datos-split .finder-body { grid-template-columns: 1fr; height: auto; } }
