@@ -2,7 +2,7 @@
 
 La página de [Organon](https://github.com/La-Borbolla-Editorial/organon): lector de PDF, fichero y editor para escribir una tesis.
 
-Es un sitio estático, sin compilación: `index.html`, `styles.css`, `demo.js` y `assets/`. Se publica con GitHub Pages desde `main`.
+Es un sitio estático, sin compilación: `index.html`, `styles.css`, `demo.js` y `assets/`. Se publica en Netlify desde `main`, en https://organon.laborbollaeditorial.com/.
 
 Para verlo en local:
 
