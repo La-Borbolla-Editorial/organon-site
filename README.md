@@ -10,7 +10,7 @@ Para verlo en local:
 python3 -m http.server 4173
 ```
 
-Al publicar una versión nueva de Organon, cambia el número de versión y los tres enlaces de descarga en `index.html` (busca `v0.9.0`).
+Al publicar una versión nueva de Organon, cambia el número de versión y los tres enlaces de descarga en `index.html` (busca `v0.9.1`) y corre `python3 scripts/sincronizar.py` para copiarlos a las demás páginas.
 
 Las fuentes EB Garamond (`assets/fonts/`) se distribuyen bajo la SIL Open Font License.
 
