@@ -1,11 +1,11 @@
 /* Estilos que solo usa archivo.html: los de las secciones retiradas y las etiquetas del archivo. */
 .arch-intro { padding: 80px 0 30px; }
 .arch-intro h1 { font-size: clamp(40px, 6vw, 64px); }
-.arch-intro h1 em { color: var(--accent); }
+.arch-intro h1 em { color: var(--accent-text); }
 .arch-intro .body { max-width: 680px; }
 .arch-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 24px; margin: 30px 0 0; padding: 0; list-style: none; font-family: var(--sans); font-size: 14px; }
 .arch-index a { text-decoration: none; color: var(--ink-soft); display: flex; gap: 10px; align-items: baseline; padding: 4px 0; }
-.arch-index a:hover { color: var(--accent); }
+.arch-index a:hover { color: var(--accent-text); }
 .arch-label { position: sticky; top: 60px; z-index: 14; background: #23201c; color: #f7efe1; font-family: var(--sans); font-size: 13px; padding: 10px 0; scroll-margin-top: 60px; }
 .arch-label .wrap { display: flex; gap: 12px; align-items: center; }
 .arch-label small { color: rgb(247 239 225 / .6); margin-left: auto; }
@@ -20,14 +20,14 @@
 /* Retirada · La página correcta */
 .sheets { display: flex; gap: 9px; justify-content: center; align-items: flex-end; }
 .sheet {
-  flex: 0 1 56px; height: 78px; background: #fff; border: 1px solid var(--line); border-radius: 4px; position: relative;
+  flex: 0 1 56px; height: 78px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; position: relative;
   box-shadow: 0 2px 6px rgb(60 45 20 / .06); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 0 0;
-  background-image: repeating-linear-gradient(#fff 0 6px, #ece8df 6px 7px); background-size: 40px 100%; background-repeat: no-repeat; background-position: center 24px;
+  background-image: repeating-linear-gradient(var(--panel) 0 6px, var(--line) 6px 7px); background-size: 40px 100%; background-repeat: no-repeat; background-position: center 24px;
 }
-.sheet .pl { font-size: 17px; line-height: 1; background: #fff; padding: 0 4px; }
+.sheet .pl { font-size: 17px; line-height: 1; background: var(--panel); padding: 0 4px; }
 .sheet .sl { position: absolute; bottom: -26px; font-family: var(--sans); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .sheet.hit { transform: translateY(-10px); border-color: var(--accent); box-shadow: 0 10px 24px -8px rgb(122 46 46 / .35); }
-.sheet.hit .pl, .sheet.hit .sl { color: var(--accent); font-weight: 600; }
+.sheet.hit .pl, .sheet.hit .sl { color: var(--accent-text); font-weight: 600; }
 .page-section .sheets { padding-bottom: 30px; }
 
 /* Retirada · rejilla de seis funciones */
@@ -43,7 +43,7 @@
 .tree { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; font-family: var(--mono); font-size: 14px; }
 .tree > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0 8px 22px; border-bottom: 1px dashed var(--line); }
 .tree > div:last-child { border-bottom: 0; }
-.tree .t-root { padding-left: 0; font-weight: 600; color: var(--accent); }
+.tree .t-root { padding-left: 0; font-weight: 600; color: var(--accent-text); }
 .tree em { font-family: var(--serif); font-size: 16px; color: var(--muted); }
 
 /* Retirada · descarga clara con notas de instalación */
