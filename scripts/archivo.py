@@ -23,10 +23,17 @@ def between(s, a, b):
 M = '    <!-- ───────────── '
 hero = between(cur, M + 'Hero', M + 'Funciones')
 hero = hero[:hero.rindex('</section>') + len('</section>')] + '\n'
-funciones = between(cur, M + 'Funciones', '    <!-- ───────────── Buscador')
-buscador = between(cur, '    <!-- ───────────── Buscador', '    <!-- ───────────── Más funciones')
+funciones = between(cur, M + 'Funciones', '    <!-- ───────────── Destacada')
+destacada = between(cur, '    <!-- ───────────── Destacada', '    <!-- ───────────── Más funciones')
 mas = between(cur, '    <!-- ───────────── Más funciones', M + 'Descargar')
 descargar = cur[cur.index(M + 'Descargar'):cur.index('  </main>')]
+
+# Retiradas al salir la 0.10.0, tal como estaban en 750be0c.
+v09 = subprocess.run(['git', 'show', '750be0c:index.html'], cwd=root, capture_output=True, text=True, check=True).stdout
+bus_v09 = between(v09, '    <!-- ───────────── Buscador', '    <!-- ───────────── Más funciones')
+bus_v09 = re.sub(r' id="(\w+)"', r' data-b="\1"', bus_v09)
+can_v09 = between(v09, '          <article class="feat-panel" id="canonicas"', '</article>')
+can_v09 = '    <section class="section"><div class="wrap">' + can_v09[can_v09.index('>') + 1:] + '</div></section>\n'
 
 syn_v1 = between(v1, M + 'Sintaxis', M + 'Datos')
 dat_v1 = between(v1, M + 'Datos', M + 'Descargar')
@@ -141,9 +148,11 @@ copy_v = '''    <section class="arch-copy">
 entries = [
     ('hero', 'on', 'Inicio con la demo del flujo', 'index.html', hero),
     ('funciones', 'on', 'Organon une los tres', 'index.html', funciones),
-    ('buscador', 'on', 'Buscador (⌘O)', 'index.html', buscador),
+    ('destacada', 'on', 'Destacada: cita canónica', 'index.html', destacada),
     ('mas', 'on', 'Más funciones, en pestañas', 'index.html', mas),
     ('descargar', 'on', 'Descargar, en granate', 'index.html', descargar),
+    ('r-buscador', 'off', 'Buscador (⌘O), como destacada', 'pasó a una pestaña en la 0.10', bus_v09),
+    ('r-canonicas', 'off', 'Referencias canónicas, próximamente', 'salió en la 0.10', can_v09),
     ('r-pagina', 'off', 'La página correcta', 'quitada el 15 dic', page_v1),
     ('r-grid', 'off', 'Rejilla de seis funciones', 'cambiada por las tres tarjetas', grid_v1),
     ('r-citar', 'off', 'Citar es escribir un número, como sección', 'pasó a una pestaña', syn_v1),
@@ -188,7 +197,7 @@ out = head + f'''<body>
     </section>
 {body}  </main>
   <script src="descargar.js?v=1"></script>
-  <script src="demo.js?v=26"></script>
+  <script src="demo.js?v=43"></script>
 </body>
 </html>
 '''

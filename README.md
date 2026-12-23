@@ -10,7 +10,7 @@ Para verlo en local:
 python3 -m http.server 4173
 ```
 
-Al publicar una versión nueva de Organon, cambia el número de versión y los tres enlaces de descarga en `index.html` (busca `v0.9.1`) y corre `python3 scripts/sincronizar.py` para copiarlos a las demás páginas.
+Al publicar una versión nueva de Organon, cambia el número de versión y los tres enlaces de descarga en `index.html` (busca `v0.10.0`) y corre `python3 scripts/sincronizar.py` para copiarlos a las demás páginas.
 
 ## Modo oscuro
 
@@ -28,7 +28,7 @@ python3 scripts/archivo.py
 
 Las secciones en uso se copian de `index.html`. Antes de quitar una sección de `index.html`, añádela como «Retirada» en `scripts/archivo.py`.
 
-La sección destacada (hoy, el Buscador) es siempre la función más nueva y notable de la última versión. «Más funciones» tiene siempre algunas funciones en uso y una «Próximamente». Es de pestañas: cada `<article class="feat-panel">` es una. `data-tab` le da nombre y `data-soon` le pone la etiqueta «Próximamente».
+La sección destacada (hoy, la cita canónica) es siempre la función más nueva y notable de la última versión. «Más funciones» tiene siempre algunas funciones en uso y una «Próximamente». Es de pestañas: cada `<article class="feat-panel">` es una. `data-tab` le da nombre y `data-soon` le pone la etiqueta «Próximamente».
 
 ## Descarga
 

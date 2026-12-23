@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Organon en cinco minutos · Tutorial</title>
-  <meta name="description" content="De un PDF a un capítulo con notas al pie, en siete pasos con demostraciones. Tutorial de Organon 0.9.">
+  <meta name="description" content="De un PDF a un capítulo con notas al pie, en siete pasos con demostraciones. Tutorial de Organon 0.10.">
   <link rel="canonical" href="https://organon.laborbollaeditorial.com/tutorial.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Organon">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Organon en cinco minutos · Tutorial">
-  <meta property="og:description" content="De un PDF a un capítulo con notas al pie, en siete pasos con demostraciones. Tutorial de Organon 0.9.">
+  <meta property="og:description" content="De un PDF a un capítulo con notas al pie, en siete pasos con demostraciones. Tutorial de Organon 0.10.">
   <meta property="og:url" content="https://organon.laborbollaeditorial.com/tutorial.html">
   <meta property="og:image" content="https://organon.laborbollaeditorial.com/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#7a2e2e">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/EBGaramond-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=43">
   <script src="theme.js?v=1"></script>
 </head>
 <body class="tut">
@@ -48,7 +48,7 @@
   <main>
     <section class="tut-hero">
       <div class="wrap">
-        <p class="eyebrow">Tutorial · Organon 0.9</p>
+        <p class="eyebrow">Tutorial · Organon 0.10</p>
         <h1>Organon en<br><em>cinco minutos.</em></h1>
         <p class="lede">De un PDF a un capítulo con notas al pie, en siete pasos. Cada paso trae una demostración: obsérvala y luego hazlo tú.</p>
         <p class="lede-note">Los atajos usan <kbd>⌘</kbd> en Mac y <kbd>Ctrl</kbd> en Windows; esta página los muestra según tu equipo.</p>
@@ -121,7 +121,7 @@
           <span class="tnum">2</span>
           <h2>Añade una fuente y su PDF</h2>
           <p>Pulsa <b>+ Añadir fuente</b> (o <kbd class="mod">⌘</kbd><kbd>N</kbd> en la Biblioteca). Pega un DOI o un ISBN y pulsa <b>Buscar</b>: Organon rellena los datos. También puedes escribirlos a mano, o traer tus referencias en BibTeX, BibLaTeX o CSL JSON con <b>Importar de Zotero…</b></p>
-          <p>En el mismo formulario, <b>Adjuntar PDF…</b> Organon deduce qué página impresa corresponde a cada hoja. Revisa dos o tres hojas y confírmalo: así cada cita llevará la página correcta.</p>
+          <p>En el mismo formulario, <b>Adjuntar PDF…</b> o arrastra el archivo. Organon deduce qué página impresa corresponde a cada hoja. Revisa dos o tres hojas y confírmalo: así cada cita llevará la página correcta.</p>
         </div>
         <div class="tdemo" data-demo="fuente" aria-hidden="true">
           <div class="demo-scaler"><div class="win">
@@ -173,6 +173,7 @@
           <h2>Lee y marca</h2>
           <p>Pulsa <b>Abrir</b> en la fuente. Selecciona un pasaje y pulsa <b>+ Ficha</b> (o <kbd class="mod">⌘</kbd><kbd>N</kbd>): el botón ya te dice qué página se citará.</p>
           <p>Escribe la idea con tus palabras, la <em>nota permanente</em>; añade tags si quieres, y guarda. El pasaje queda resaltado, y un clic en la ficha te trae de vuelta a él.</p>
+          <p class="tnew"><b>Nuevo en la 0.10 · Obras canónicas.</b> Si marcas la fuente como «Obra canónica» (Platón, Aristóteles, Escoto…), el Lector detecta las marcas de la edición y la ficha se cita por su referencia, «327a», en lugar de la página.</p>
         </div>
         <div class="tdemo" data-demo="marca" aria-hidden="true">
           <div class="demo-scaler"><div class="win">
@@ -252,7 +253,7 @@
             <li><code class="cit">[f. 49]</code> pone solo la nota al pie.</li>
           </ul>
           <p>A la derecha, la <b>Vista final</b> numera las notas y compone la bibliografía; su pestaña <b>Fichas</b> busca fichas y las inserta por ti. En modo <b>Texto</b> escribes viendo el resultado, y la flechita junto a cada nota despliega la ficha ahí mismo.</p>
-          <p class="tnew"><b>Nuevo en la 0.9 · macOS.</b> Edición → Ortografía y gramática: revisa al escribir en el idioma de cada párrafo, sin corregir solo, para no tocar tus citas en latín.</p>
+          <p class="tnew"><b>En macOS.</b> Edición → Ortografía y gramática: revisa al escribir en el idioma de cada párrafo, sin corregir solo, para no tocar tus citas en latín.</p>
         </div>
         <div class="tdemo" data-demo="escribe" aria-hidden="true">
           <div class="demo-scaler"><div class="win">
@@ -291,7 +292,6 @@
       <div class="wrap tstep-inner">
         <div class="tstep-text">
           <span class="tnum">6</span>
-          <p class="tnew-tag"><span class="soon">Nuevo en la 0.9</span></p>
           <h2>Encuentra lo que sea</h2>
           <p>Desde cualquier sección, <kbd class="mod">⌘</kbd><kbd>O</kbd> abre el <b>Buscador</b>: busca en tus fichas, tus textos y tus fuentes, y ofrece las acciones de siempre. Sin acentos ni mayúsculas, y las palabras en cualquier orden.</p>
           <p>Escribe «49» o «f. 49» para ir directo a esa ficha. <kbd>↑</kbd><kbd>↓</kbd> eligen; <kbd>↵</kbd> la abre en el Fichero, y <kbd class="mod">⌘</kbd><kbd>↵</kbd>, en su pasaje del PDF.</p>
@@ -373,24 +373,24 @@
         <h2>¿Listo para empezar <span class="rot" id="dlRot" data-words="esa tesis|esa novela|ese ensayo|ese artículo">esa tesis</span>?</h2>
         <p class="body center">Todo lo que necesitas en una sola app.</p>
         <div class="dl-grid">
-          <a class="dl" data-os="mac" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.9.1/Organon-0.9.1-macos-arm64.zip">
+          <a class="dl" data-os="mac" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.10.0/Organon-0.10.0-macos-arm64.zip">
             <span class="dl-os">macOS</span>
             <span class="dl-what">Apple Silicon (M1 o posterior)</span>
             <span class="dl-file">.zip</span>
           </a>
-          <a class="dl" data-os="mac-intel" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.9.1/Organon-0.9.1-macos-x64.zip">
+          <a class="dl" data-os="mac-intel" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.10.0/Organon-0.10.0-macos-x64.zip">
             <span class="dl-os">macOS</span>
             <span class="dl-what">Intel</span>
             <span class="dl-file">.zip</span>
           </a>
-          <a class="dl" data-os="win" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.9.1/Organon-0.9.1-windows-x64-setup.exe">
+          <a class="dl" data-os="win" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.10.0/Organon-0.10.0-windows-x64-setup.exe">
             <span class="dl-os">Windows</span>
             <span class="dl-what">64 bits (Windows 10 u 11)</span>
             <span class="dl-file">instalador .exe</span>
           </a>
         </div>
         <p class="fine center">
-          Versión 0.9.1 · <a href="https://github.com/La-Borbolla-Editorial/organon/releases">Todas las versiones</a> ·
+          Versión 0.10.0 · <a href="https://github.com/La-Borbolla-Editorial/organon/releases">Todas las versiones</a> ·
           <a href="https://la-borbolla-editorial.github.io/organon/empezar/instalacion/">Cómo instalarla</a> ·
           <a href="tutorial.html">Tutorial de cinco minutos</a>
         </p>

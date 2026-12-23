@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#7a2e2e">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/EBGaramond-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=43">
   <script src="theme.js?v=1"></script>
 </head>
 <body>
@@ -65,7 +65,7 @@
           </a>
           <a class="btn btn-ghost" href="tutorial.html">Tutorial de cinco minutos</a>
         </div>
-        <p class="fine">Gratis y de código abierto · Versión 0.9 · <a href="#descargar">macOS y Windows</a></p>
+        <p class="fine">Gratis y de código abierto · Versión 0.10 · <a href="#descargar">macOS y Windows</a></p>
       </div>
 
       <!-- ───────────── Demo ───────────── -->
@@ -266,30 +266,128 @@
       </div>
     </section>
 
-    <!-- ───────────── Buscador ─────────────
+    <!-- ───────────── Destacada ─────────────
          Esta sección es siempre la de la función más nueva y notable de la última versión
-         (hoy, el Buscador de la 0.9). Cuando llegue otra, la que sale pasa a una pestaña
-         de «Y además» y esta se guarda en archivo.html. -->
-    <section class="section buscador" id="buscador">
+         (hoy, la cita canónica de la 0.10). Cuando llegue otra, la que sale pasa a una pestaña
+         de «Más funciones» y esta se guarda en archivo.html. -->
+    <section class="section buscador" id="canonicas">
       <div class="wrap">
         <div class="bus-head">
-          <p class="eyebrow">Buscador <span class="soon">Nuevo en la 0.9</span></p>
-          <h2>Todo el proyecto, a un <span class="keycap mod">⌘</span><span class="keycap">O</span> de distancia.</h2>
+          <p class="eyebrow">Cita canónica <span class="soon">Nuevo en la 0.10</span></p>
+          <h2>Cita a Platón como se cita a Platón.</h2>
           <p class="body">
-            Desde cualquier sección, una sola barra busca en tus fichas, tus textos y tus fuentes, y
-            ofrece las acciones de siempre. De ahí, un salto: a la ficha en el Fichero, al texto en la
-            coincidencia o al pasaje exacto del PDF.
+            Los clásicos no se citan por página, sino por su referencia: «327a», «1094a1»,
+            «II d. 3 q. 1 n. 29». Organon lee las marcas impresas en tu edición y sabe qué
+            referencia rige en cada punto. Seleccionas un pasaje y la ficha ya la lleva.
           </p>
           <ul class="bus-points">
-            <li><b>Sin acentos ni mayúsculas.</b> Las palabras, en cualquier orden.</li>
-            <li><b>Por número.</b> «12» o «f. 12» encuentran la ficha 12.</li>
-            <li><b><kbd class="mod">⌘</kbd><kbd>↵</kbd></b> abre la ficha en su pasaje del PDF.</li>
+            <li><b>Detecta.</b> Propone las marcas y señala las dudosas.</li>
+            <li><b>Tú decides.</b> Nada cuenta hasta que lo aceptas.</li>
+            <li><b>O márcalo a mano</b>, con un clic donde empieza cada lugar.</li>
           </ul>
         </div>
 
-        <div class="demo bus-demo" id="busDemo" role="img" aria-label="Demostración animada del Buscador">
-          <div class="demo-scaler" id="busScaler" style="width:960px;height:560px">
-            <div class="win" id="busWin" aria-hidden="true">
+        <div class="demo bus-demo" id="canDemo" role="img" aria-label="Demostración animada de la cita canónica: Organon detecta las marcas de Stephanus en la República y una ficha se cita como I, 327a–b">
+          <div class="demo-scaler" id="canScaler" style="width:960px;height:560px">
+            <div class="win" id="canWin" aria-hidden="true">
+              <div class="win-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="win-project">Tesis doctoral <span class="chev">▾</span></span>
+                <span class="win-tabs"><span class="on" id="canTabB">Biblioteca</span><span>Fichero</span><span id="canTabE">Escritura</span></span>
+              </div>
+              <div class="scene" id="canWrite">
+                <div class="write">
+                  <div class="editor">
+                    <div class="ed-bar"><span class="seg"><span class="on">Markdown</span><span>Texto</span></span><span class="ed-file">cap-1.md</span></div>
+                    <div class="ed-body"><span class="md-h"><span class="md-mark">## </span>1. El camino de vuelta</span>
+
+El diálogo empieza con alguien que ya se iba. <span class="ref ins" id="canRef"></span><i class="caret"></i></div>
+                  </div>
+                  <div class="preview">
+                    <div class="ed-bar"><span class="seg"><span class="on">Vista final</span><span>Fichas</span></span></div>
+                    <div class="pv-body">
+                      <h3>1. El camino de vuelta</h3>
+                      <p>El diálogo empieza con alguien que ya se iba. <span class="can-out">«La procesión de los del lugar me pareció hermosa, aunque no fue menos lucida la de los tracios. Rezamos, miramos y emprendimos la vuelta a la ciudad».<sup>1</sup></span></p>
+                      <p class="can-out can-note"><sup>1</sup> Platón, <i>República</i>, <b>I, 327a–b</b>.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="scene on can-body" id="canRead">
+                <div class="reader-bar">
+                  <span class="rb-back">← Biblioteca</span>
+                  <span class="rb-title"><b>Platón</b><small>República, libro I</small></span>
+                  <span class="rb-spacer"></span>
+                  <span class="rb-sheet">Hoja <span class="rb-box">1</span> de 40</span>
+                  <span class="can-chip" id="canChip"></span>
+                </div>
+                <div class="can-reader">
+                  <div class="pdf-area">
+                    <div class="pdf-page can-page" id="canPage">
+                      <div class="can-title">LIBRO PRIMERO</div>
+                      <p><span class="can-pin">I, 327a</span><span class="can-mark">327a</span>Bajé ayer al Pireo con Glaucón, el hijo de Aristón, para rezar a la diosa y ver, de paso, cómo harían la fiesta, que celebraban por primera vez. <span class="can-sel">La procesión de los del lugar me pareció hermosa, aunque no fue menos lucida la de los tracios.</span></p>
+                      <p><span class="can-pin">327b</span><span class="can-mark">327b</span><span class="can-sel">Rezamos, miramos y emprendimos la vuelta a la ciudad.</span> Nos vio de lejos Polemarco, el hijo de Céfalo, y mandó a su esclavo que corriera a pedirnos que lo esperáramos.</p>
+                      <p><span class="can-pin">327c</span><span class="can-mark">327c</span>Poco después llegaron Polemarco y Adimanto, el hermano de Glaucón, y Nicérato, el hijo de Nicias, y algunos más, que venían de la procesión.</p>
+                      <span class="fichar" id="canFichar">+ Ficha · I, 327a–b</span>
+                    </div>
+                  </div>
+                  <div class="side can-side">
+                    <div class="can-panel" id="canPanel">
+                      <div class="can-h">Cita canónica <span>Cerrar</span></div>
+                      <div class="can-scheme">Esquema <span class="t-field">Platón, Stephanus <i>▾</i></span></div>
+                      <p id="canSummary"></p>
+                      <div class="can-row"><span class="t-btn">⌖ Marcar</span><span class="t-btn primary" id="canDetect">Detectar</span></div>
+                      <div class="can-cands" id="canCands">
+                        <p><b>139 propuestas</b>: 138 seguras, 1 sospechosa. Ninguna entra al mapa hasta que la aceptas.</p>
+                        <span class="t-btn primary" id="canAccept">Aceptar las seguras (138)</span>
+                        <div class="can-sus"><b>338h → 338b</b><span>hoja 13 · 41 %</span></div>
+                      </div>
+                      <span class="t-btn primary can-done" id="canDone">Confirmar citación canónica</span>
+                    </div>
+                    <div class="can-list" id="canList">
+                      <div class="side-h">Fichas de esta fuente <span id="canCount">0</span></div>
+                      <div class="mini-card can-card" id="canCard">
+                        <div class="mc-t"><span>52</span> La vuelta del Pireo</div>
+                        <div class="mc-q">La procesión de los del lugar me pareció hermosa…</div>
+                        <div class="mc-r">Platón, <i>República</i>, <b>I, 327a–b</b>.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <svg class="pointer" id="canPointer" width="22" height="22" viewBox="0 0 22 22"><path d="M4 2.5v15l4-3.6 2.6 6 2.6-1.1-2.6-6h5.4z" fill="#23201c" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="can-schemes">Platón (Stephanus) · Aristóteles (Bekker) · Escoto (<i>Ordinatio</i>) · Tomás (<i>Summa</i>) · comentarios a las <i>Sentencias</i> · Kant (A/B y Academia) · parágrafos</p>
+      </div>
+    </section>
+
+    <!-- ───────────── Más funciones ─────────────
+         Siempre algunas funciones en uso y una que viene «Próximamente» (data-soon).
+         Cada <article class="feat-panel"> es una pestaña: data-tab es su nombre y,
+         si lleva data-soon, aparece con esa etiqueta. Para añadir, quitar o
+         reordenar funciones basta con mover estos <article>. -->
+    <section class="section feats" id="mas">
+      <div class="wrap">
+        <h2 class="center-h">Más funciones.</h2>
+        <div class="feat-tabs" role="tablist" aria-label="Funciones"></div>
+        <div class="feat-panels">
+          <article class="feat-panel" id="buscador" data-tab="Buscador">
+            <div class="split datos-split">
+              <div>
+                <p class="eyebrow">Buscador</p>
+                <h2>Todo el proyecto, a un <span class="nowrap"><span class="keycap mod">⌘</span><span class="keycap">O</span></span> de distancia.</h2>
+                <p class="body">
+                  Una sola barra busca en tus fichas, tus textos y tus fuentes, sin acentos ni
+                  mayúsculas y con las palabras en cualquier orden. De ahí, un salto: a la ficha, al
+                  texto o, con <kbd class="mod">⌘</kbd><kbd>↵</kbd>, al pasaje exacto del PDF.
+                </p>
+                <p class="fine">«12» o «f. 12» encuentran la ficha 12. También ofrece las acciones de siempre.</p>
+              </div>
+              <div class="demo bus-demo compact" data-w="640" data-h="500" data-b="busDemo" role="img" aria-label="Demostración animada del Buscador">
+          <div class="demo-scaler" data-b="busScaler" >
+            <div class="win" data-b="busWin" aria-hidden="true">
               <div class="win-bar">
                 <span class="dots"><i></i><i></i><i></i></span>
                 <span class="win-project">Tesis doctoral <span class="chev">▾</span></span>
@@ -332,7 +430,7 @@ La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <spa
                     <p>La pregunta por el principio de individuación no es, para Escoto, una cuestión
                       lateral. De su respuesta depende cómo se entienda la relación entre la naturaleza
                       común y el singular que la porta.</p>
-                    <p><span class="bus-hl" id="busHl">Lo que hace que este individuo sea este, y no otro, no puede ser una mera
+                    <p><span class="bus-hl" data-b="busHl">Lo que hace que este individuo sea este, y no otro, no puede ser una mera
                       negación: tiene que ser algo positivo, intrínseco a la cosa misma.</span></p>
                     <p>Así se descartan, una tras otra, las soluciones que apelaban a la cantidad, a la
                       materia o a la existencia actual.</p>
@@ -340,31 +438,21 @@ La naturaleza, tomada en sí misma, no es de suyo ni universal ni singular. <spa
                 </div>
               </div>
 
-              <div class="pal-backdrop" id="palBackdrop">
+              <div class="pal-backdrop" data-b="palBackdrop">
                 <div class="pal">
-                  <div class="pal-input"><span class="pal-icon">⌕</span><span class="pal-q" id="palQ"></span><i class="caret"></i><span class="pal-ph" id="palPh">Busca fichas, textos y fuentes, o una acción…</span><span class="pal-total" id="palTotal"></span></div>
-                  <div class="pal-list" id="palList"></div>
-                  <div class="pal-foot"><span id="palHint"></span><span><kbd>↑</kbd><kbd>↓</kbd> elegir · <kbd>esc</kbd> cerrar</span></div>
+                  <div class="pal-input"><span class="pal-icon">⌕</span><span class="pal-q" data-b="palQ"></span><i class="caret"></i><span class="pal-ph" data-b="palPh">Busca fichas, textos y fuentes, o una acción…</span><span class="pal-total" data-b="palTotal"></span></div>
+                  <div class="pal-list" data-b="palList"></div>
+                  <div class="pal-foot"><span data-b="palHint"></span><span><kbd>↑</kbd><kbd>↓</kbd> elegir · <kbd>esc</kbd> cerrar</span></div>
                 </div>
               </div>
 
-              <div class="keyhint" id="keyhint"></div>
+              <div class="keyhint" data-b="keyhint"></div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+            </div>
+          </article>
 
-    <!-- ───────────── Más funciones ─────────────
-         Siempre algunas funciones en uso y una que viene «Próximamente» (data-soon).
-         Cada <article class="feat-panel"> es una pestaña: data-tab es su nombre y,
-         si lleva data-soon, aparece con esa etiqueta. Para añadir, quitar o
-         reordenar funciones basta con mover estos <article>. -->
-    <section class="section feats" id="mas">
-      <div class="wrap">
-        <h2 class="center-h">Más funciones.</h2>
-        <div class="feat-tabs" role="tablist" aria-label="Funciones"></div>
-        <div class="feat-panels">
           <article class="feat-panel" id="citar" data-tab="Citar con un número">
             <div class="split">
         <div>
@@ -478,35 +566,21 @@ entenderse como una privación. <span class="rc">[cf. f. 49]</span>
           </div>
           </article>
 
-          <article class="feat-panel" id="canonicas" data-tab="Referencias canónicas" data-soon="Próximamente">
+          <article class="feat-panel" id="corrector" data-tab="Corrector propio" data-soon="Próximamente">
             <div class="split">
               <div>
                 <p class="eyebrow">Próximamente</p>
-                <h2>Cita a Platón como se cita a Platón.</h2>
+                <h2>Un corrector que sabe latín.</h2>
                 <p class="body">
-                  Los clásicos no se citan por página: se citan por la referencia canónica de la obra,
-                  «327a», «1094a1», «<i>Ord.</i> II, d. 3, q. 1, n. 29». Organon leerá las marcas del margen
-                  de tu edición y, igual que hoy deduce la página impresa, te dará la referencia exacta
-                  del pasaje que seleccionas, en cualquier traducción.
+                  Español, inglés y latín a la vez: una palabra está bien si lo está en cualquiera de
+                  tus idiomas, para que un párrafo con latín no se llene de rojo. Y no se mete con tus
+                  referencias a fichas.
                 </p>
-                <p class="fine">Platón (Stephanus), Aristóteles (Bekker), Escoto (<i>Ordinatio</i>) y párrafos numerados, y cualquier otro esquema que definas.</p>
+                <p class="fine">Con un diccionario por proyecto, que viaja con tu tesis. Igual en macOS y en Windows.</p>
               </div>
-              <div class="canon" aria-hidden="true">
-                <div class="canon-page">
-                  <div class="canon-head"><span>REPÚBLICA · LIBRO I</span><span>27</span></div>
-                  <div class="canon-row"><span class="cm">327a</span><i class="ln"></i></div>
-                  <div class="canon-row"><span class="cm"></span><i class="ln"></i></div>
-                  <div class="canon-row sel"><span class="cm"></span><i class="ln s1"></i></div>
-                  <div class="canon-row sel"><span class="cm">b</span><i class="ln"></i></div>
-                  <div class="canon-row sel"><span class="cm"></span><i class="ln s2"></i></div>
-                  <div class="canon-row"><span class="cm"></span><i class="ln"></i></div>
-                  <div class="canon-row"><span class="cm">c</span><i class="ln"></i></div>
-                  <div class="canon-row"><span class="cm"></span><i class="ln s3"></i></div>
-                </div>
-                <div class="canon-chips">
-                  <span class="canon-chip muted">Hoja 31 · p. 27</span>
-                  <span class="canon-chip">Se cita: <b>327a–b</b></span>
-                </div>
+              <div class="spell" aria-hidden="true">
+                <p>De ahí que la <i>haecceitas</i> no pueda entenderse como una <span class="bad">pribación</span>. <code class="cit">[f. 49]</code></p>
+                <div class="spell-pop"><b>privación</b><span>Añadir al diccionario</span></div>
               </div>
             </div>
           </article>
@@ -521,24 +595,24 @@ entenderse como una privación. <span class="rc">[cf. f. 49]</span>
         <h2>¿Listo para empezar <span class="rot" id="dlRot" data-words="esa tesis|esa novela|ese ensayo|ese artículo">esa tesis</span>?</h2>
         <p class="body center">Todo lo que necesitas en una sola app.</p>
         <div class="dl-grid">
-          <a class="dl" data-os="mac" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.9.1/Organon-0.9.1-macos-arm64.zip">
+          <a class="dl" data-os="mac" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.10.0/Organon-0.10.0-macos-arm64.zip">
             <span class="dl-os">macOS</span>
             <span class="dl-what">Apple Silicon (M1 o posterior)</span>
             <span class="dl-file">.zip</span>
           </a>
-          <a class="dl" data-os="mac-intel" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.9.1/Organon-0.9.1-macos-x64.zip">
+          <a class="dl" data-os="mac-intel" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.10.0/Organon-0.10.0-macos-x64.zip">
             <span class="dl-os">macOS</span>
             <span class="dl-what">Intel</span>
             <span class="dl-file">.zip</span>
           </a>
-          <a class="dl" data-os="win" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.9.1/Organon-0.9.1-windows-x64-setup.exe">
+          <a class="dl" data-os="win" href="https://github.com/La-Borbolla-Editorial/organon/releases/download/v0.10.0/Organon-0.10.0-windows-x64-setup.exe">
             <span class="dl-os">Windows</span>
             <span class="dl-what">64 bits (Windows 10 u 11)</span>
             <span class="dl-file">instalador .exe</span>
           </a>
         </div>
         <p class="fine center">
-          Versión 0.9.1 · <a href="https://github.com/La-Borbolla-Editorial/organon/releases">Todas las versiones</a> ·
+          Versión 0.10.0 · <a href="https://github.com/La-Borbolla-Editorial/organon/releases">Todas las versiones</a> ·
           <a href="https://la-borbolla-editorial.github.io/organon/empezar/instalacion/">Cómo instalarla</a> ·
           <a href="tutorial.html">Tutorial de cinco minutos</a>
         </p>
@@ -558,6 +632,6 @@ entenderse como una privación. <span class="rc">[cf. f. 49]</span>
   </footer>
 
   <script src="descargar.js?v=1"></script>
-  <script src="demo.js?v=26"></script>
+  <script src="demo.js?v=43"></script>
 </body>
 </html>

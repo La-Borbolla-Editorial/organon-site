@@ -122,8 +122,8 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
     }
   }
   function tab(name) {
-    $$('.win-tabs span').forEach(s => s.classList.toggle('on', s.dataset.tab === name));
-    $$('.scene').forEach(s => s.classList.toggle('on', s.dataset.scene === (name === 'lector' ? 'lector' : name)));
+    $$('.win-tabs span', win).forEach(s => s.classList.toggle('on', s.dataset.tab === name));
+    $$('.scene', win).forEach(s => s.classList.toggle('on', s.dataset.scene === (name === 'lector' ? 'lector' : name)));
   }
 
   /* ───── Instant states (start of each step) ───── */
@@ -276,14 +276,13 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
   document.fonts && document.fonts.ready.then(() => { fit(); placeFichar(); });
 })();
 
-/* ───── Buscador (⌘O) demo ───── */
-(() => {
-  const W = 960, H = 560;
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const demo = $('#busDemo'); if (!demo) return;
-  const scaler = $('#busScaler'), back = $('#palBackdrop'), q = $('#palQ'), ph = $('#palPh');
-  const list = $('#palList'), total = $('#palTotal'), hint = $('#palHint'), keys = $('#keyhint'), hl = $('#busHl');
+/* ───── Buscador (⌘O) demo: una por cada [data-b="busDemo"] (la pestaña y, en archivo.html, la retirada) ───── */
+document.querySelectorAll('[data-b="busDemo"]').forEach(demo => {
+  const W = +(demo.dataset.w || 960), H = +(demo.dataset.h || 560);
+  const $ = s => demo.querySelector(s), $$ = s => [...demo.querySelectorAll(s)];
+  const [scaler, back, q, ph, list, total, hint, keys, hl] =
+    ['busScaler', 'palBackdrop', 'palQ', 'palPh', 'palList', 'palTotal', 'palHint', 'keyhint', 'busHl'].map(n => $(`[data-b="${n}"]`));
+  scaler.style.width = W + 'px'; scaler.style.height = H + 'px';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function fit() {
@@ -378,6 +377,115 @@ document.querySelectorAll('.mod').forEach(e => (e.textContent = MOD));
   }
 
   if (reduced) { finalState(); return; }
+  let started = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !started) { started = true; loop(); }
+    else if (!e.isIntersecting && started) { started = false; run++; }
+  }, { threshold: 0.3 }).observe(demo);
+});
+
+/* ───── Cita canónica demo ───── */
+(() => {
+  const W = 960, H = 560;
+  const demo = document.querySelector('#canDemo'); if (!demo) return;
+  const $ = s => demo.querySelector(s), $$ = s => [...demo.querySelectorAll(s)];
+  const scaler = $('#canScaler'), win = $('#canWin'), ptr = $('#canPointer');
+  const chip = $('#canChip'), panel = $('#canPanel'), list = $('#canList'), card = $('#canCard'), count = $('#canCount');
+  const detect = $('#canDetect'), cands = $('#canCands'), accept = $('#canAccept'), done = $('#canDone'), summary = $('#canSummary');
+  const fichar = $('#canFichar'), pins = $$('.can-pin'), ref = $('#canRef');
+  const writing = on => {
+    $('#canWrite').classList.toggle('on', on); $('#canRead').classList.toggle('on', !on);
+    $('#canTabE').classList.toggle('on', on); $('#canTabB').classList.toggle('on', !on);
+  };
+  const cited = on => $$('.can-out').forEach(e => e.classList.toggle('on', on));
+  $$('.can-sel').forEach(p => (p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ')));
+  const words = $$('.w');
+
+  let scale = 1;
+  function fit() {
+    scale = Math.min(1, demo.clientWidth / W);
+    scaler.style.transform = `scale(${scale})`;
+    demo.style.height = H * scale + 'px';
+    scaler.style.marginLeft = scale < 1 ? '0' : (demo.clientWidth - W) / 2 + 'px';
+  }
+  new ResizeObserver(fit).observe(demo); fit();
+
+  let run = 0;
+  const CANCEL = Symbol();
+  const sleep = (ms, id) => new Promise((res, rej) => setTimeout(() => (id === run ? res() : rej(CANCEL)), ms));
+  async function move(el, id, ms = 850, ax = .5, ay = .5) {
+    const a = el.getBoundingClientRect(), b = win.getBoundingClientRect();
+    ptr.classList.add('on');
+    ptr.style.transform = `translate(${(a.left - b.left + a.width * ax) / scale - 4}px, ${(a.top - b.top + a.height * ay) / scale - 3}px)`;
+    await sleep(ms, id);
+  }
+  async function click(el, id) {
+    ptr.classList.remove('click'); void ptr.offsetWidth; ptr.classList.add('click');
+    el.classList.add('press'); await sleep(170, id); el.classList.remove('press'); await sleep(120, id);
+  }
+  const pinState = c => pins.forEach(p => { p.classList.remove('cand', 'detected'); if (c) p.classList.add(c); });
+
+  function reset() {
+    writing(false); cited(false); ref.textContent = '';
+    chip.textContent = 'Cita canónica: sin mapa'; chip.classList.remove('ok');
+    panel.classList.add('on'); list.classList.remove('on'); card.classList.remove('on'); count.textContent = '0';
+    detect.textContent = 'Detectar'; cands.classList.remove('on'); accept.classList.remove('gone');
+    summary.textContent = 'Sin anclas. Detectar busca las marcas impresas de la edición.';
+    pinState(''); words.forEach(w => w.classList.remove('sel', 'hl')); fichar.classList.remove('on');
+    ptr.classList.remove('on'); ptr.style.transform = 'translate(420px, 470px)';
+  }
+  function accepted() {
+    pinState('detected'); accept.classList.add('gone');
+    summary.textContent = '138 anclas (0 a mano, 138 detectadas).';
+    chip.textContent = 'Se cita: I, 327a'; chip.classList.add('ok');
+  }
+  function finalState() {
+    reset(); accepted(); pinState(''); panel.classList.remove('on'); list.classList.add('on'); card.classList.add('on'); count.textContent = '1';
+    words.forEach(w => w.classList.add('hl'));
+  }
+
+  async function loop() {
+    const id = ++run;
+    try {
+      for (;;) {
+        reset();
+        await sleep(1000, id);
+        await move(detect, id); await click(detect, id);
+        for (const n of [9, 21, 34, 40]) { detect.textContent = `Leyendo ${n}/40…`; await sleep(260, id); }
+        detect.textContent = 'Detectar';
+        for (const p of pins) { p.classList.add('cand'); await sleep(200, id); }
+        cands.classList.add('on');
+        await sleep(1300, id);
+        await move(accept, id, 700); await click(accept, id);
+        accepted();
+        await sleep(1200, id);
+        await move(done, id, 700); await click(done, id);
+        panel.classList.remove('on'); list.classList.add('on'); pinState('');
+        await sleep(500, id);
+        await move(words[0], id, 900, 0);
+        for (const w of words) { w.classList.add('sel'); move(w, id, 0, 1).catch(() => {}); await sleep(60, id); }
+        await sleep(500, id);
+        fichar.classList.add('on');
+        await sleep(600, id);
+        await move(fichar, id, 700); await sleep(500, id); await click(fichar, id);
+        fichar.classList.remove('on');
+        words.forEach(w => { w.classList.remove('sel'); w.classList.add('hl'); });
+        card.classList.add('on'); count.textContent = '1';
+        await sleep(300, id);
+        ptr.classList.remove('on');
+        await sleep(1800, id);
+        writing(true);
+        await sleep(900, id);
+        for (const ch of '{f. 52}') { ref.textContent += ch; await sleep(110, id); }
+        await sleep(200, id);
+        cited(true);
+        await sleep(4200, id);
+      }
+    } catch (e) { if (e !== CANCEL) throw e; }
+  }
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finalState(); return; }
+  reset();
   let started = false;
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !started) { started = true; loop(); }
