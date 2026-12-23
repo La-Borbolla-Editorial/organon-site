@@ -33,3 +33,5 @@ La sección destacada (hoy, la cita canónica) es siempre la función más nueva
 ## Descarga
 
 La sección «Descargar» es la misma en todas las páginas. Se edita en `index.html` y se copia a las demás con `python3 scripts/sincronizar.py`. Su comportamiento (la tarjeta «Para ti» y la palabra que se escribe a máquina) está en `descargar.js`.
+
+Las funciones escondidas por ahora (hoy, «Corrector propio») están en `scripts/pendientes/`.
